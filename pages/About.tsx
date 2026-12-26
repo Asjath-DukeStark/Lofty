@@ -25,11 +25,11 @@ const About: React.FC = () => {
         material="pearl"
         title={['Our', 'story']}
         intro="A beauty parlour in Akkaraipattu where you can slow down and be looked after."
-        picture={<Mirror src="/images/new_services/normal-facial-lofty-beauty-parlor-akkaraipattu.webp" alt="A relaxing facial" position="60% 55%" eager className="h-[34svh] md:h-[62svh]" />}
+        picture={<Mirror src="/images/new_services/normal-facial-lofty-beauty-parlor-akkaraipattu.webp" alt="A relaxing facial" position="60% 55%" eager className="h-[34svh] md:h-[min(58svh,42vw)]" />}
       />
 
       <section className={`${PAGE} py-24 md:py-44`}>
-        <p ref={ref} className="font-serif text-[clamp(2.1rem,5.6vw,5rem)] leading-[1.15] tracking-[-0.01em] max-w-6xl">
+        <p ref={ref} className="font-medium text-[clamp(1.8rem,4.6vw,4.2rem)] leading-[1.22] tracking-[-0.025em] max-w-6xl">
           {words.map((word, i) => <Word key={i} progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>{word}</Word>)}
         </p>
       </section>

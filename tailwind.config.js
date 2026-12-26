@@ -4,8 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Hanken Grotesk Variable"', 'system-ui', 'sans-serif'],
-        serif: ['"Bodoni Moda Variable"', 'Didot', 'Georgia', 'serif'],
+        sans: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
       },
     },
   },

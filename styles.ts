@@ -7,6 +7,6 @@ export const BUTTON = {
   outlineLight: `${button} border border-white/70 text-white hover:bg-white hover:text-[#2d1b10]`,
 };
 
-export const HEADING = 'font-serif text-[clamp(2.8rem,7vw,6rem)] leading-none tracking-[-0.02em]';
+export const HEADING = 'font-medium text-[clamp(2.5rem,6vw,5.2rem)] leading-[1.04] tracking-[-0.03em]';
 export const PAGE = 'max-w-7xl mx-auto px-6 md:px-12';
 export const FIELD = 'w-full rounded-2xl border border-[#2d1b10]/25 bg-white px-5 py-4 text-base text-[#2d1b10] placeholder:text-[#5c4a3e]/70 outline-none focus:border-[#2d1b10] focus:ring-1 focus:ring-[#2d1b10]';

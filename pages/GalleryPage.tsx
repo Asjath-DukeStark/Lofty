@@ -103,7 +103,7 @@ const Viewer: React.FC<{ start: number; onClose: () => void }> = ({ start, onClo
         {GALLERY_IMAGES.map((image) => (
           <figure key={image.src} className="shrink-0 w-full h-full snap-center snap-always flex flex-col items-center justify-center gap-5 px-6 py-16">
             <img src={image.src} alt={image.alt} className="min-h-0 max-h-[74svh] max-w-full rounded-3xl object-contain" />
-            <figcaption className="font-serif text-3xl">{image.title}</figcaption>
+            <figcaption className="font-medium text-3xl">{image.title}</figcaption>
           </figure>
         ))}
       </div>

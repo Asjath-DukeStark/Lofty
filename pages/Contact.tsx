@@ -35,9 +35,9 @@ const Contact: React.FC = () => {
           {WAYS.map(({ icon: Icon, label, detail, href }) => (
             <li key={label} className="border-b border-[#2d1b10]/20">
               <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex items-center gap-5 md:gap-8 py-6 md:py-8 active:scale-[0.98] transition-transform">
-                <span className="w-14 h-[4.6rem] shrink-0 rounded-[50%] bg-[#2d1b10] text-[#ffe7a8] flex items-center justify-center transition duration-500 group-hover:bg-[#ffe7a8] group-hover:text-[#2d1b10] group-active:bg-[#ffe7a8] group-active:text-[#2d1b10]"><Icon size={24} /></span>
+                <span className="size-16 shrink-0 rounded-full bg-[#2d1b10] text-[#ffe7a8] flex items-center justify-center transition duration-500 group-hover:bg-[#ffe7a8] group-hover:text-[#2d1b10] group-active:bg-[#ffe7a8] group-active:text-[#2d1b10]"><Icon size={24} /></span>
                 <span className="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-8">
-                  <span className="block font-serif text-3xl md:text-6xl leading-tight transition-transform duration-500 md:group-hover:translate-x-4">{label}</span>
+                  <span className="block font-medium text-2xl md:text-5xl leading-tight transition-transform duration-500 md:group-hover:translate-x-4">{label}</span>
                   <span className="block mt-1 text-base md:text-lg text-[#5c4a3e]">{detail}</span>
                 </span>
                 <ArrowUpRight size={24} className="shrink-0 transition-transform duration-500 group-hover:rotate-45" />

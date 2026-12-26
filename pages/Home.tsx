@@ -38,9 +38,9 @@ const FeaturedPanel: React.FC<{ service: Service; flipped: boolean; onEnter: () 
       className="hidden md:flex relative min-h-[100svh] items-center"
     >
       <div className={`w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-28 lg:pt-28 lg:pb-12 flex flex-col items-center gap-7 md:gap-16 md:justify-between ${flipped ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-        <Mirror src={service.image} alt={service.altText || service.title} position={look.position} className="h-[36svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[70svh] md:order-2 shrink-0" />
+        <Mirror src={service.image} alt={service.altText || service.title} position={look.position} shape="oval" className="h-[36svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[70svh] md:order-2 shrink-0" />
         <div className="w-full md:max-w-xl">
-          <h2 className="font-serif text-[clamp(3.4rem,9vw,8rem)] leading-[0.95] tracking-[-0.02em]">
+          <h2 className="font-medium text-[clamp(3rem,7.6vw,6.8rem)] leading-none tracking-[-0.035em]">
             <RiseText lines={[first, rest.join(' ')]} />
           </h2>
           <p className="mt-5 text-lg md:text-xl leading-relaxed text-white/90 max-w-md">{FEATURED_LINES[service.slug!]}</p>
@@ -88,7 +88,7 @@ const PriceList: React.FC = () => {
                   <img src={service.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </motion.span>
                 <span className="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-8">
-                  <span className="block font-serif text-[1.45rem] md:text-5xl leading-tight transition-transform duration-500 ease-out md:group-hover:translate-x-5">{service.title}</span>
+                  <span className="block font-medium text-[1.3rem] md:text-4xl leading-tight transition-transform duration-500 ease-out md:group-hover:translate-x-5">{service.title}</span>
                   <span className="block mt-1 md:mt-0 text-base md:text-xl shrink-0">
                     <span className="font-semibold">{formatPrice(service.price)}</span>
                     <span className="text-[#5c4a3e]">, {service.duration}</span>
@@ -183,11 +183,12 @@ const Home: React.FC = () => {
               src={FEATURED[0].image}
               alt="A gold facial mask"
               position="42% 50%"
+              shape="oval"
               eager
               className="h-[38svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[72svh] self-center shrink-0 md:order-2"
             />
             <div className="relative z-10 md:-mr-[16vw]">
-              <h1 className="font-serif text-[clamp(3.8rem,13vw,12rem)] leading-[0.88] tracking-[-0.03em]"><RiseText lines={['Glow like', 'gold']} delay={0.25} /></h1>
+              <h1 className="font-medium text-[clamp(3.3rem,10.5vw,10rem)] leading-[0.96] tracking-[-0.04em]"><RiseText lines={['Glow like', 'gold']} delay={0.25} /></h1>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7 }}>
                 <p className="mt-7 md:mt-12 text-lg md:text-xl leading-relaxed max-w-md">
                   Facials in Akkaraipattu for a brighter, even-looking glow. From {formatPrice(PRICE_LIST[0].price)}.
@@ -235,7 +236,7 @@ const Home: React.FC = () => {
               <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
               <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
               <span className="absolute left-6 right-6 bottom-6">
-                <span className="block font-serif text-3xl leading-tight">{category}</span>
+                <span className="block font-medium text-3xl leading-tight">{category}</span>
                 <span className="block mt-2 text-base text-white/90">{text}</span>
               </span>
             </Link>

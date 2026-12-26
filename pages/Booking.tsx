@@ -171,14 +171,14 @@ ${serviceList}
             <motion.div key="choose" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="pb-24 space-y-14 md:space-y-20">
               {categories.map((category) => (
                 <section key={category}>
-                  <h2 className="font-serif text-4xl md:text-6xl leading-tight">{category}</h2>
+                  <h2 className="font-medium tracking-[-0.03em] text-3xl md:text-5xl leading-tight">{category}</h2>
                   <ul className="mt-5 md:grid md:grid-cols-2 md:gap-x-16 border-t border-[#2d1b10]/20">
                     {SERVICES.filter((s) => s.category === category).map((s) => {
                       const selected = selectedServices.includes(s.id);
                       return (
                         <li key={s.id} className="border-b border-[#2d1b10]/20">
                           <button onClick={() => toggleService(s.id)} aria-pressed={selected} className="w-full flex items-center gap-4 py-4 text-left active:scale-[0.98] transition-transform">
-                            <img src={s.image} alt="" loading="lazy" decoding="async" className="w-14 h-[4.6rem] rounded-[50%] object-cover shrink-0" />
+                            <img src={s.image} alt="" loading="lazy" decoding="async" className="size-16 rounded-full object-cover shrink-0" />
                             <span className="flex-1 min-w-0">
                               <span className="block text-lg font-semibold leading-snug">{s.title}</span>
                               <span className="block mt-0.5 text-base text-[#5c4a3e]">{formatPrice(s.price)}{s.duration !== '-' && `, ${s.duration}`}</span>
@@ -199,14 +199,14 @@ ${serviceList}
           {step === 2 && (
             <motion.div key="details" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="max-w-3xl space-y-12">
               <fieldset className="min-w-0">
-                <legend className="font-serif text-4xl md:text-5xl">Which day?</legend>
+                <legend className="font-medium tracking-[-0.03em] text-3xl md:text-4xl">Which day?</legend>
                 <div className="mt-5 -mx-6 md:mx-0 px-6 md:px-0 flex md:flex-wrap gap-2.5 overflow-x-auto no-scrollbar snap-x scroll-px-6 py-1">
                   {days.map((day) => {
                     const selected = day.value === bookingDate;
                     return (
-                      <button key={day.value} type="button" onClick={() => setBookingDate(day.value)} aria-pressed={selected} className={`shrink-0 snap-start w-[4.6rem] h-24 rounded-[50%] border flex flex-col items-center justify-center transition duration-300 active:scale-90 ${selected ? 'bg-[#2d1b10] border-[#2d1b10] text-[#ffe7a8]' : 'border-[#2d1b10]/30 bg-white'}`}>
+                      <button key={day.value} type="button" onClick={() => setBookingDate(day.value)} aria-pressed={selected} className={`shrink-0 snap-start size-[5.2rem] rounded-full border flex flex-col items-center justify-center transition duration-300 active:scale-90 ${selected ? 'bg-[#2d1b10] border-[#2d1b10] text-[#ffe7a8]' : 'border-[#2d1b10]/30 bg-white'}`}>
                         <span className="text-sm">{day.weekday}</span>
-                        <span className="font-serif text-3xl leading-none my-0.5">{day.date}</span>
+                        <span className="font-medium text-2xl leading-none my-0.5">{day.date}</span>
                         <span className="text-sm">{day.month}</span>
                       </button>
                     );
@@ -220,7 +220,7 @@ ${serviceList}
               </fieldset>
 
               <fieldset>
-                <legend className="font-serif text-4xl md:text-5xl">What time?</legend>
+                <legend className="font-medium tracking-[-0.03em] text-3xl md:text-4xl">What time?</legend>
                 <div className="mt-5 grid grid-cols-3 gap-2.5">
                   {TIME_SLOTS.map((slot) => {
                     const [name, hours] = slot.replace(')', '').split(' (');
@@ -236,7 +236,7 @@ ${serviceList}
               </fieldset>
 
               <div className="space-y-6">
-                <h2 className="font-serif text-4xl md:text-5xl">Your name</h2>
+                <h2 className="font-medium tracking-[-0.03em] text-3xl md:text-4xl">Your name</h2>
                 <input type="text" autoComplete="name" aria-label="Your name" value={userName} onChange={(e) => setUserName(e.target.value)} placeholder="Name" className={FIELD} />
                 <label className="block text-base">
                   Anything we should know? (optional)
@@ -261,7 +261,7 @@ ${serviceList}
 
           {step === 3 && (
             <motion.div key="send" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="max-w-3xl">
-              <p className="font-serif text-3xl md:text-5xl leading-tight">Press send in WhatsApp and we will reply to confirm your time.</p>
+              <p className="font-medium text-2xl md:text-4xl leading-snug">Press send in WhatsApp and we will reply to confirm your time.</p>
               <ul className="mt-10 border-t border-[#2d1b10]/20 text-lg">
                 {selectedData.map((s) => (
                   <li key={s.id} className="flex justify-between gap-6 py-4 border-b border-[#2d1b10]/20"><span>{s.title}</span><span className="shrink-0 text-[#5c4a3e]">{formatPrice(s.price)}</span></li>

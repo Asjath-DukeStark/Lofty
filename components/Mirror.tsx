@@ -6,11 +6,14 @@ interface MirrorProps {
   alt: string;
   position?: string;
   eager?: boolean;
+  /** The home page uses ovals, every other page uses circles. */
+  shape?: 'circle' | 'oval';
   className?: string;
 }
 
-/** An oval photo that opens like a hand mirror, with a line drawn around it. */
-const Mirror: React.FC<MirrorProps> = ({ src, alt, position = 'center', eager = false, className = '' }) => {
+/** A round photo that opens like a hand mirror, with a line drawn around it. */
+const Mirror: React.FC<MirrorProps> = ({ src, alt, position = 'center', eager = false, shape = 'circle', className = '' }) => {
+  const oval = shape === 'oval';
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const drift = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
@@ -21,7 +24,7 @@ const Mirror: React.FC<MirrorProps> = ({ src, alt, position = 'center', eager = 
       initial="closed"
       whileInView="open"
       viewport={{ once: true, amount: 0.3 }}
-      className={`relative aspect-[3/4] ${className}`}
+      className={`relative ${oval ? 'aspect-[3/4]' : 'aspect-square'} ${className}`}
     >
       <motion.div
         variants={{ closed: { clipPath: 'ellipse(0% 42% at 50% 50%)' }, open: { clipPath: 'ellipse(50% 50% at 50% 50%)' } }}
@@ -38,12 +41,12 @@ const Mirror: React.FC<MirrorProps> = ({ src, alt, position = 'center', eager = 
           className="w-full h-full object-cover"
         />
       </motion.div>
-      <svg viewBox="0 0 300 400" fill="none" aria-hidden="true" className="absolute -inset-[4.5%] w-[109%] h-[109%] overflow-visible">
+      <svg viewBox={oval ? '0 0 300 400' : '0 0 300 300'} fill="none" aria-hidden="true" className="absolute -inset-[4.5%] w-[109%] h-[109%] overflow-visible">
         <motion.ellipse
           cx="150"
-          cy="200"
+          cy={oval ? 200 : 150}
           rx="149"
-          ry="199"
+          ry={oval ? 199 : 149}
           stroke="white"
           strokeOpacity="0.7"
           vectorEffect="non-scaling-stroke"

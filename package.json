@@ -9,8 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^6.0.0",
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/figtree": "^6.0.0",
     "@google/genai": "^1.39.0",
     "framer-motion": "^12.30.1",
     "lucide-react": "^0.563.0",

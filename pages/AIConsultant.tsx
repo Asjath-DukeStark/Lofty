@@ -12,7 +12,7 @@ const MarkdownComponents: any = {
     <motion.h1
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="text-xl md:text-2xl font-serif mb-6 mt-4 text-[#2d1b10] flex items-center justify-center gap-3 py-4 border-y border-[#ede3da]/50"
+      className="text-xl md:text-2xl font-semibold mb-6 mt-4 text-[#2d1b10] flex items-center justify-center gap-3 py-4 border-y border-[#ede3da]/50"
     >
       <Sparkles size={18} className="text-[#a89078]" />
       {children}
@@ -23,7 +23,7 @@ const MarkdownComponents: any = {
     <motion.h2
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
-      className="text-lg md:text-xl font-serif mb-3 mt-5 text-[#2d1b10]"
+      className="text-lg md:text-xl font-semibold mb-3 mt-5 text-[#2d1b10]"
     >
       {children}
     </motion.h2>
@@ -32,7 +32,7 @@ const MarkdownComponents: any = {
     <motion.h3
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-sm md:text-md font-serif mb-4 mt-8 text-[#2d1b10] uppercase tracking-[0.25em] border-b border-[#ede3da] pb-2 flex items-center gap-2"
+      className="text-sm md:text-md font-semibold mb-4 mt-8 text-[#2d1b10] uppercase tracking-[0.25em] border-b border-[#ede3da] pb-2 flex items-center gap-2"
     >
       {children}
     </motion.h3>

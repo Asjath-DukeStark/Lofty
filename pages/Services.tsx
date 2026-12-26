@@ -22,9 +22,9 @@ const CATEGORIES: { name: ServiceCategory; label: string; material: MaterialName
 const ServiceRow: React.FC<{ service: Service; open: boolean; onToggle: () => void }> = ({ service, open, onToggle }) => (
   <li className="border-b border-[#2d1b10]/20">
     <button onClick={onToggle} aria-expanded={open} className="group w-full flex items-center gap-4 md:gap-7 py-4 md:py-5 text-left">
-      <img src={service.image} alt="" loading="lazy" decoding="async" className={`w-14 h-[4.6rem] md:w-20 md:h-[6.6rem] rounded-[50%] object-cover shrink-0 transition duration-500 ${open ? 'scale-0 -mr-14 md:-mr-24' : 'group-hover:scale-110'}`} />
+      <img src={service.image} alt="" loading="lazy" decoding="async" className={`size-16 md:size-24 rounded-full object-cover shrink-0 transition duration-500 ${open ? 'scale-0 -mr-20 md:-mr-[7.75rem]' : 'group-hover:scale-110'}`} />
       <span className="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-8">
-        <span className="block font-serif text-[1.45rem] md:text-4xl leading-tight">{service.title}</span>
+        <span className="block font-medium text-[1.3rem] md:text-3xl leading-tight">{service.title}</span>
         <span className="block mt-1 md:mt-0 text-base md:text-xl shrink-0">
           <span className="font-semibold">{formatPrice(service.price)}</span>
           {service.duration !== '-' && <span className="text-[#5c4a3e]">, {service.duration}</span>}
@@ -39,10 +39,10 @@ const ServiceRow: React.FC<{ service: Service; open: boolean; onToggle: () => vo
             <motion.img
               src={service.image}
               alt={service.altText || service.title}
-              initial={{ clipPath: 'ellipse(10% 40% at 50% 50%)' }}
-              animate={{ clipPath: 'ellipse(50% 50% at 50% 50%)' }}
+              initial={{ clipPath: 'circle(10% at 50% 50%)' }}
+              animate={{ clipPath: 'circle(50% at 50% 50%)' }}
               transition={{ duration: 0.8, ease: [0.7, 0, 0.15, 1] }}
-              className="w-52 md:w-full mx-auto aspect-[3/4] object-cover"
+              className="w-60 md:w-full mx-auto aspect-square object-cover"
             />
             <div>
               <p className="text-lg md:text-xl leading-relaxed text-[#5c4a3e] max-w-lg">{service.description}</p>
@@ -88,7 +88,7 @@ const Services: React.FC = () => {
                 aria-pressed={active}
                 className="shrink-0 snap-start w-[5.4rem] md:w-28 text-center active:scale-95 transition-transform"
               >
-                <span className={`block aspect-[3/4] rounded-[50%] overflow-hidden transition duration-500 ${active ? 'ring-2 ring-white ring-offset-4 ring-offset-black/40' : 'opacity-75 hover:opacity-100 scale-[0.94]'}`}>
+                <span className={`block aspect-square rounded-full overflow-hidden transition duration-500 ${active ? 'ring-2 ring-white ring-offset-4 ring-offset-black/40' : 'opacity-75 hover:opacity-100 scale-[0.94]'}`}>
                   <img src={c.image} alt="" className="w-full h-full object-cover" />
                 </span>
                 <span className={`block mt-4 text-base ${active ? 'font-semibold' : 'text-white/85'}`}>{c.label}</span>
@@ -120,7 +120,7 @@ const Services: React.FC = () => {
           </motion.ul>
         ) : (
           <div className="py-20 min-h-[60svh]">
-            <p className="font-serif text-3xl md:text-5xl">Nothing matches "{search}"</p>
+            <p className="font-medium text-3xl md:text-5xl">Nothing matches "{search}"</p>
             <button onClick={() => setSearch('')} className={`mt-8 ${BUTTON.dark}`}>Show {current.label.toLowerCase()}</button>
           </div>
         )}

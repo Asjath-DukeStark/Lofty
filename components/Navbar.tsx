@@ -51,8 +51,8 @@ const Navbar: React.FC = () => {
               />
             </motion.div>
             <div className="flex flex-col leading-none">
-              <span className="text-sm md:text-lg font-serif font-bold tracking-[0.15em] text-[#2d1b10]">LOFTY</span>
-              <span className="text-[8px] md:text-[10px] font-serif italic font-light opacity-50 text-[#2d1b10] tracking-widest mt-1">BEAUTY</span>
+              <span className="text-sm md:text-lg font-bold tracking-[0.15em] text-[#2d1b10]">LOFTY</span>
+              <span className="text-[10px] md:text-[11px] font-medium text-[#5c4a3e] tracking-[0.2em] mt-1">BEAUTY</span>
             </div>
           </Link>
 
@@ -119,7 +119,7 @@ const Navbar: React.FC = () => {
                 {[{ name: 'Home', path: '/' }, ...navLinks].map((link, i) => (
                   <li key={link.path} className="overflow-hidden">
                     <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.05, ease: [0.16, 1, 0.3, 1] }} className="block">
-                      <Link to={link.path} aria-current={location.pathname === link.path ? 'page' : undefined} className={`block py-1.5 font-serif text-[clamp(2.4rem,7.2svh,3.8rem)] leading-[1.15] active:text-[#ffe7a8] ${location.pathname === link.path ? 'text-[#ffe7a8]' : ''}`}>
+                      <Link to={link.path} aria-current={location.pathname === link.path ? 'page' : undefined} className={`block py-1.5 font-medium text-[clamp(2.4rem,7.2svh,3.8rem)] leading-[1.15] active:text-[#ffe7a8] ${location.pathname === link.path ? 'text-[#ffe7a8]' : ''}`}>
                         {link.name}
                       </Link>
                     </motion.span>

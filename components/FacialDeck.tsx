@@ -87,7 +87,7 @@ const FacialDeck: React.FC<FacialDeckProps> = ({ services, lines, onChange }) =>
       <div className="px-6 mt-4 min-h-[15.5rem]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }}>
-            <h2 className="font-serif text-[clamp(2.7rem,13vw,3.6rem)] leading-none tracking-[-0.02em]">{active.title}</h2>
+            <h2 className="font-medium text-[clamp(2.4rem,11.5vw,3.2rem)] leading-none tracking-[-0.03em]">{active.title}</h2>
             <p className="mt-3 text-lg leading-relaxed text-white/90">{lines[active.slug!]}</p>
             <div className="mt-5 flex items-center justify-between gap-6">
               <p className="text-lg"><span className="font-semibold">{formatPrice(active.price)}</span><span className="text-white/80">, {active.duration}</span></p>
