@@ -1,4 +1,5 @@
 import { SERVICES } from './constants';
+import type { MaterialName } from './components/Material';
 import { Service } from './types';
 
 export interface TreatmentDetails {
@@ -93,6 +94,23 @@ export const TREATMENT_DETAILS: Record<string, TreatmentDetails> = {
     steps: ['Cleanse', 'Product applied', 'Galvanic care', 'Moisturiser'],
     note: ELECTRICAL_NOTE,
   },
+};
+
+/** Background material and photo crop for each treatment page. */
+export const TREATMENT_LOOK: Record<string, { material: MaterialName; position: string }> = {
+  'clean-up': { material: 'clay', position: '50% 45%' },
+  'normal-facial': { material: 'gold', position: '60% 55%' },
+  'whitening-facial': { material: 'pearl', position: '50% 55%' },
+  'high-frequency-special-facial': { material: 'clay', position: '50% 40%' },
+  'gold-facial': { material: 'gold', position: '42% 50%' },
+  'pearl-facial': { material: 'pearl', position: '45% 50%' },
+  'silver-facial': { material: 'silver', position: '58% 50%' },
+  'hydra-facial': { material: 'water', position: '48% 60%' },
+  'pimple-treatment': { material: 'clay', position: '30% 55%' },
+  'acne-treatment-high-frequency': { material: 'clay', position: '60% 50%' },
+  'pigmentation-treatment': { material: 'clay', position: '55% 50%' },
+  'dark-spot-removal': { material: 'pearl', position: '70% 50%' },
+  'galvanic-treatment': { material: 'water', position: '35% 50%' },
 };
 
 export const hasTreatmentPage = (service: Service) => !!service.slug && service.slug in TREATMENT_DETAILS;

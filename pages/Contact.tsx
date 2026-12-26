@@ -68,7 +68,7 @@ const Contact: React.FC = () => {
                         <item.icon size={24} strokeWidth={1.5} />
                       </div>
                       <h3 className="font-bold uppercase tracking-[0.3em] text-[10px] text-[#a89078] mb-3">{item.label}</h3>
-                      <a href={item.href} className="block text-[#2d1b10] font-serif text-lg italic break-words underline decoration-[#a89078]/40 underline-offset-4">{item.value}</a>
+                      <a href={item.href} className="block text-[#2d1b10] text-lg break-words underline decoration-[#a89078]/40 underline-offset-4">{item.value}</a>
                     </motion.div>
                   ))}
                 </div>
