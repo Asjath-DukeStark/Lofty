@@ -4,6 +4,10 @@
     {
       "source": "/(services|gallery|about|ai-consultant|contact|booking)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/treatments/(clean-up|normal-facial|whitening-facial|high-frequency-special-facial|gold-facial|pearl-facial|silver-facial|hydra-facial|pimple-treatment|acne-treatment-high-frequency|pigmentation-treatment|dark-spot-removal|galvanic-treatment)",
+      "destination": "/index.html"
     }
   ]
 }

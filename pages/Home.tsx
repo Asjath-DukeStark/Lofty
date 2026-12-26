@@ -1,328 +1,248 @@
-
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence, Variants, PanInfo } from 'framer-motion';
-import { ArrowRight, Star, ChevronRight } from 'lucide-react';
-import { SERVICES, TESTIMONIALS } from '../constants';
-import TiltCard from '../components/TiltCard';
-import PageLoader from '../components/PageLoader';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import FacialDeck from '../components/FacialDeck';
+import Material, { MaterialName } from '../components/Material';
+import Mirror from '../components/Mirror';
+import RiseText from '../components/RiseText';
+import WhatsAppLink from '../components/WhatsAppLink';
+import { BUTTON, HEADING } from '../styles';
+import { Service, ServiceCategory } from '../types';
+import { TREATMENT_DETAILS, TREATMENT_LOOK, formatPrice, servicesBySlug, treatmentPath } from '../treatments';
 
-const HERO_SLIDES = [
-  {
-    id: 1,
-    image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35",
-    title: "Total",
-    subtitle: "Peace",
-    tagline: "YOUR BEAUTY PARLOUR IN AKKARAIPATTU",
-    description: "Enjoy a moment of quiet and relaxation."
-  },
-  {
-    id: 2,
-    image: "https://images.unsplash.com/photo-1552693673-1bf958298935",
-    title: "Skin",
-    subtitle: "Health",
-    tagline: "EXPERT SKINCARE TREATMENTS",
-    description: "Personal skin care designed specifically for your skin type."
-  },
-  {
-    id: 3,
-    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f",
-    title: "Custom",
-    subtitle: "Style",
-    tagline: "PROFESSIONAL HAIR & BEAUTY",
-    description: "Personalized beauty services that make you look your best."
-  }
+const FEATURED = servicesBySlug(['gold-facial', 'pearl-facial', 'silver-facial', 'hydra-facial']);
+const FEATURED_LINES: Record<string, string> = {
+  'gold-facial': 'Ninety slow minutes under a gold mask, before a wedding, Eid or any day that matters.',
+  'pearl-facial': 'A pearl mask and a long massage, for a soft, luminous look.',
+  'silver-facial': 'Cool, clean and calm. A silver mask for skin that feels hot or tired.',
+  'hydra-facial': 'Two hours of cleaning, exfoliating and hydrating. Our most complete facial.',
+};
+const PRICE_LIST = servicesBySlug(Object.keys(TREATMENT_DETAILS));
+
+const imageFor = (slug: string) => `/images/new_services/${slug}-lofty-beauty-parlor-akkaraipattu.webp`;
+const OTHER_SERVICES = [
+  { category: ServiceCategory.HAIR, text: 'Cuts, colouring, hair spa and straightening', image: imageFor('hair-spa') },
+  { category: ServiceCategory.HAND_FOOT, text: 'Manicure and pedicure', image: imageFor('manicure') },
+  { category: ServiceCategory.MAKEUP, text: 'Parties, Mehndi and weddings', image: imageFor('wedding-makeup') },
+  { category: ServiceCategory.BRIDAL, text: 'Dress rental, saree draping and bouquets', image: imageFor('saree-wearing-7-methods') },
 ];
 
-const heroUrl = (image: string, width: number) => `${image}?q=70&w=${width}&auto=format&fit=crop`;
-const HERO_WIDTHS = [640, 960, 1440, 2000];
+const FeaturedPanel: React.FC<{ service: Service; flipped: boolean; onEnter: () => void }> = ({ service, flipped, onEnter }) => {
+  const look = TREATMENT_LOOK[service.slug!];
+  const [first, ...rest] = service.title.split(' ');
+  return (
+    <motion.section
+      onViewportEnter={onEnter}
+      viewport={{ amount: 0.5 }}
+      className="hidden md:flex relative min-h-[100svh] items-center"
+    >
+      <div className={`w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-28 lg:pt-28 lg:pb-12 flex flex-col items-center gap-7 md:gap-16 md:justify-between ${flipped ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+        <Mirror src={service.image} alt={service.altText || service.title} position={look.position} shape="oval" className="h-[36svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[70svh] md:order-2 shrink-0" />
+        <div className="w-full md:max-w-xl">
+          <h2 className="font-medium text-[clamp(3rem,7.6vw,6.8rem)] leading-none tracking-[-0.035em]">
+            <RiseText lines={[first, rest.join(' ')]} />
+          </h2>
+          <p className="mt-5 text-lg md:text-xl leading-relaxed text-white/90 max-w-md">{FEATURED_LINES[service.slug!]}</p>
+          <div className="mt-6 flex items-center justify-between md:justify-start gap-8">
+            <p className="text-lg">
+              <span className="font-semibold">{formatPrice(service.price)}</span>
+              <span className="text-white/80">, {service.duration}</span>
+            </p>
+            <Link to={treatmentPath(service)} aria-label={`See the ${service.title}`} className="group inline-flex items-center gap-3 text-lg font-semibold">
+              See it
+              <span className="w-12 h-12 rounded-full bg-white text-[#2d1b10] flex items-center justify-center transition-transform duration-500 group-hover:translate-x-1.5"><ArrowRight size={20} /></span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </motion.section>
+  );
+};
 
-const Home: React.FC = () => {
-  const [isInitializing, setIsInitializing] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const { scrollY } = useScroll();
-  const timerRef = useRef<number | null>(null);
-
-  const heroScale = useTransform(scrollY, [0, 800], [1, 1.05]);
-  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  }, []);
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = window.setInterval(nextSlide, 7000);
-  }, [nextSlide]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsInitializing(false), 1400);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (isInitializing) return;
-    resetTimer();
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isInitializing, resetTimer]);
-
-  const handleDragEnd = (e: any, info: PanInfo) => {
-    const swipeThreshold = 50;
-    if (info.offset.x < -swipeThreshold) {
-      nextSlide();
-      resetTimer();
-    } else if (info.offset.x > swipeThreshold) {
-      prevSlide();
-      resetTimer();
-    }
-  };
-
-  const slideVariants: Variants = {
-    initial: (direction: number) => ({
-      opacity: 0,
-      scale: 1.1,
-      filter: 'blur(10px)'
-    }),
-    animate: {
-      opacity: 1,
-      scale: 1,
-      filter: 'blur(0px)',
-      transition: {
-        duration: 1.2,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number]
-      }
-    },
-    exit: {
-      opacity: 0,
-      scale: 0.95,
-      transition: { duration: 0.8 }
-    }
-  };
-
-  const textContainerVariants: Variants = {
-    animate: {
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const textItemVariants: Variants = {
-    initial: { y: 20, opacity: 0 },
-    animate: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number]
-      }
-    },
-    exit: {
-      opacity: 0,
-      transition: { duration: 0.4 }
-    }
-  };
+const PriceList: React.FC = () => {
+  const [active, setActive] = useState<Service | null>(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 26 });
+  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 26 });
 
   return (
-    <div className="bg-[#fcfaf7] overflow-hidden">
-      <AnimatePresence mode="wait">
-        {isInitializing ? (
-          <PageLoader key="loader" label="Welcome to Lofty" />
-        ) : (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Hero Section - Optimized for Mobile Swipe */}
-            <section className="relative h-[82dvh] md:h-[100dvh] flex items-center justify-center overflow-hidden touch-pan-y">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={currentSlide}
-                  variants={slideVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  drag="x"
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.2}
-                  onDragEnd={handleDragEnd}
-                  style={{ scale: heroScale, opacity: heroOpacity }}
-                  className="absolute inset-0 cursor-grab active:cursor-grabbing"
-                >
-                  <img
-                    src={heroUrl(HERO_SLIDES[currentSlide].image, 1440)}
-                    srcSet={HERO_WIDTHS.map((w) => `${heroUrl(HERO_SLIDES[currentSlide].image, w)} ${w}w`).join(', ')}
-                    sizes="100vw"
-                    fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
-                    alt={HERO_SLIDES[currentSlide].title}
-                    className="w-full h-full object-cover pointer-events-none select-none"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#2d1b10]/60 via-[#2d1b10]/10 to-[#fcfaf7] pointer-events-none"></div>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="relative text-center text-white px-6 max-w-6xl w-full z-10 mt-16 md:mt-0 pointer-events-none">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`text-${currentSlide}`}
-                    variants={textContainerVariants}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                    className="flex flex-col items-center"
-                  >
-                    <div className="mb-3 md:mb-6">
-                      <motion.span
-                        variants={textItemVariants}
-                        className="block text-[9px] md:text-[11px] uppercase tracking-[0.8em] font-bold text-white/80"
-                      >
-                        {HERO_SLIDES[currentSlide].tagline}
-                      </motion.span>
-                    </div>
-
-                    <div className="mb-4 md:mb-8">
-                      <motion.h1
-                        variants={textItemVariants}
-                        className="text-4xl md:text-[10rem] font-serif leading-[1.1] md:leading-[1] tracking-tight"
-                      >
-                        {HERO_SLIDES[currentSlide].title} <br />
-                        <span className="italic font-light text-[#fcfaf7]/70">{HERO_SLIDES[currentSlide].subtitle}</span>
-                      </motion.h1>
-                    </div>
-
-                    <div className="mb-8 md:mb-14">
-                      <motion.p
-                        variants={textItemVariants}
-                        className="text-[10px] md:text-sm uppercase tracking-[0.3em] font-light opacity-60 max-w-sm md:max-w-none px-4"
-                      >
-                        {HERO_SLIDES[currentSlide].description}
-                      </motion.p>
-                    </div>
-
-                    <motion.div
-                      variants={textItemVariants}
-                      className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 w-full px-4 pointer-events-auto"
-                    >
-                      <Link
-                        to="/services"
-                        className="w-full md:w-auto group relative flex items-center justify-center px-8 md:px-12 py-4 md:py-5 rounded-full border border-white/20 hover:bg-white hover:text-[#2d1b10] transition-all duration-500 bg-white/10 backdrop-blur-[20px] backdrop-saturate-150 active:scale-95 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]"
-                      >
-                        <span className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] font-bold">SEE SERVICES</span>
-                        <ChevronRight size={14} className="ml-3 group-hover:translate-x-1 transition-transform" />
-                      </Link>
-
-                      <Link
-                        to="/booking"
-                        className="w-full md:w-auto px-8 md:px-12 py-4 md:py-5 rounded-full bg-white text-[#2d1b10] font-bold text-[9px] md:text-[10px] uppercase tracking-[0.4em] hover:bg-[#fcfaf7] transition-all shadow-xl active:scale-95"
-                      >
-                        BOOK NOW
-                      </Link>
-                    </motion.div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="absolute bottom-10 md:bottom-16 left-0 right-0 z-20 flex justify-center gap-2">
-                {HERO_SLIDES.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      setCurrentSlide(idx);
-                      resetTimer();
-                    }}
-                    aria-label={`Show slide ${idx + 1}`}
-                    className="p-3 outline-none touch-manipulation"
-                  >
-                    <div className={`transition-all duration-500 ease-out ${currentSlide === idx
-                        ? 'w-10 md:w-14 h-[1.5px] bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]'
-                        : 'w-2 md:w-4 h-[1.5px] bg-white/30'
-                      }`} />
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            {/* Intro Section - Reduced padding to get to content faster */}
-            <section className="py-20 md:py-64 px-8 max-w-6xl mx-auto flex flex-col items-center text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-8 md:space-y-16"
+    <section className="bg-[#f6f3f1] text-[#2d1b10] py-20 md:py-36">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <h2 className={HEADING}><RiseText lines={['Every facial,', 'every price']} /></h2>
+        <ul
+          className="mt-10 md:mt-16 border-t border-[#2d1b10]/20"
+          onPointerMove={(event) => {
+            x.set(event.clientX);
+            y.set(event.clientY);
+          }}
+          onPointerLeave={() => setActive(null)}
+        >
+          {PRICE_LIST.map((service) => (
+            <motion.li key={service.id} initial="rest" whileInView="near" viewport={{ margin: '-42% 0px -42% 0px' }} className="border-b border-[#2d1b10]/20">
+              <Link
+                to={treatmentPath(service)}
+                onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(service)}
+                className="group flex items-center gap-4 py-4 md:py-6 active:scale-[0.98] transition-transform"
               >
-                <div className="flex justify-center">
-                  <Star className="text-[#a89078] animate-pulse" size={20} strokeWidth={1} />
-                </div>
-                <h2 className="text-4xl md:text-8xl font-serif text-[#2d1b10] leading-[1.2] italic">
-                  Find your own <br />
-                  <span className="not-italic font-light">inner glow.</span>
-                </h2>
-                <p className="text-[#5c4a3e] max-w-xl md:max-w-2xl mx-auto text-base md:text-2xl font-light italic leading-relaxed opacity-70">
-                  "At Lofty, we focus on making you feel good. Our treatments help you relax and look your best, giving you a fresh start every time."
+                <motion.span variants={{ rest: { width: 56, height: 74 }, near: { width: 96, height: 126 } }} transition={{ type: 'spring', stiffness: 220, damping: 24 }} className="md:hidden shrink-0 rounded-[50%] overflow-hidden">
+                  <img src={service.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                </motion.span>
+                <span className="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-8">
+                  <span className="block font-medium text-[1.3rem] md:text-4xl leading-tight transition-transform duration-500 ease-out md:group-hover:translate-x-5">{service.title}</span>
+                  <span className="block mt-1 md:mt-0 text-base md:text-xl shrink-0">
+                    <span className="font-semibold">{formatPrice(service.price)}</span>
+                    <span className="text-[#5c4a3e]">, {service.duration}</span>
+                  </span>
+                </span>
+                <ArrowUpRight size={22} className="shrink-0 transition-transform duration-500 md:group-hover:rotate-45" />
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+        <p className="mt-8 text-lg text-[#5c4a3e]">Not sure what suits your skin? Skin care advice is free, so ask us first.</p>
+      </div>
+      <motion.div
+        aria-hidden="true"
+        style={{ x, y }}
+        animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.6 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="hidden md:block fixed left-0 top-0 z-30 w-56 h-72 -ml-28 -mt-36 pointer-events-none"
+      >
+        {active && <img src={active.image} alt="" className="w-full h-full object-cover rounded-[50%] shadow-2xl" />}
+      </motion.div>
+    </section>
+  );
+};
+
+const bubble = {
+  hidden: { opacity: 0, y: 24, scale: 0.9 },
+  shown: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring' as const, stiffness: 260, damping: 22 } },
+};
+
+const BookingChat: React.FC = () => (
+  <section className="bg-[#e9e1dc] text-[#2d1b10] py-20 md:py-36 overflow-hidden">
+    <div className="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <div>
+        <h2 className={HEADING}><RiseText lines={['Booked in', 'one message']} /></h2>
+        <p className="mt-6 text-lg md:text-xl leading-relaxed text-[#5c4a3e] max-w-md">
+          Choose your treatment, day and name. We write the WhatsApp message for you, and you press send.
+        </p>
+        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <Link to="/booking" className={BUTTON.dark}>Book a facial</Link>
+          <WhatsAppLink message="Hello Lofty, I'd like to ask about facials.">Ask on WhatsApp</WhatsAppLink>
+        </div>
+      </div>
+      <figure>
+        <motion.div
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ staggerChildren: 0.9, delayChildren: 0.2 }}
+          className="flex flex-col gap-3 text-lg leading-snug"
+        >
+          <motion.p variants={bubble} style={{ originX: 1, originY: 1 }} className="self-end max-w-[85%] bg-[#d5f5cf] rounded-[1.6rem] rounded-br-md px-6 py-4">
+            Hello Lofty Beauty! I'd like to book a Gold Facial.
+          </motion.p>
+          <motion.p variants={bubble} style={{ originX: 1, originY: 1 }} className="self-end max-w-[85%] bg-[#d5f5cf] rounded-[1.6rem] rounded-br-md px-6 py-4">
+            Saturday morning, please.
+          </motion.p>
+          <motion.p variants={bubble} style={{ originX: 0, originY: 1 }} className="self-start max-w-[85%] bg-white rounded-[1.6rem] rounded-bl-md px-6 py-4">
+            Thank you! Is 10:30 good for you?
+          </motion.p>
+        </motion.div>
+        <figcaption className="mt-5 text-sm text-[#5c4a3e]">Example chat</figcaption>
+      </figure>
+    </div>
+  </section>
+);
+
+const Home: React.FC = () => {
+  const [scene, setScene] = useState<{ material: MaterialName; textRight: boolean }>({ material: 'gold', textRight: false });
+
+  return (
+    <div>
+      {/* The material stays in place while the panels scroll over it, and changes with each facial. */}
+      <div className="relative bg-[#2a1505] text-white">
+        <div className="absolute inset-0">
+          <div className="sticky top-0 h-[100svh]">
+            <Material name={scene.material} />
+            {/* Shade behind the text, on the side where it sits. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent md:hidden" />
+            <div className={`absolute inset-0 hidden md:block bg-gradient-to-r from-black/75 via-black/25 to-transparent transition-opacity duration-1000 ${scene.textRight ? 'opacity-0' : ''}`} />
+            <div className={`absolute inset-0 hidden md:block bg-gradient-to-l from-black/75 via-black/25 to-transparent transition-opacity duration-1000 ${scene.textRight ? '' : 'opacity-0'}`} />
+          </div>
+        </div>
+
+        <motion.section
+          onViewportEnter={() => setScene({ material: 'gold', textRight: false })}
+          viewport={{ amount: 0.5 }}
+          className="relative min-h-[100svh] flex items-end md:items-center"
+        >
+          <div className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-28 lg:pt-28 lg:pb-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+            <Mirror
+              src={FEATURED[0].image}
+              alt="A gold facial mask"
+              position="42% 50%"
+              shape="oval"
+              eager
+              className="h-[38svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[72svh] self-center shrink-0 md:order-2"
+            />
+            <div className="relative z-10 md:-mr-[16vw]">
+              <h1 className="font-medium text-[clamp(3.3rem,10.5vw,10rem)] leading-[0.96] tracking-[-0.04em]"><RiseText lines={['Glow like', 'gold']} delay={0.25} /></h1>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7 }}>
+                <p className="mt-7 md:mt-12 text-lg md:text-xl leading-relaxed max-w-md">
+                  Facials in Akkaraipattu for a brighter, even-looking glow. From {formatPrice(PRICE_LIST[0].price)}.
                 </p>
-                <Link to="/about" className="inline-block text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-[#a89078] font-bold border-b border-[#a89078]/30 pb-2 hover:text-[#2d1b10] hover:border-[#2d1b10] transition-all">
-                  About Us
-                </Link>
+                <div className="mt-6 md:mt-8 flex gap-3">
+                  <Link to="/booking" className={BUTTON.light}>Book a facial</Link>
+                  <WhatsAppLink dark message="Hello Lofty, I'd like to ask about facials.">WhatsApp</WhatsAppLink>
+                </div>
               </motion.div>
-            </section>
+            </div>
+          </div>
+        </motion.section>
 
-            {/* Featured Services */}
-            <section className="py-20 md:py-56 bg-[#f7f1eb]/50 px-6 md:px-8">
-              <div className="max-w-[1400px] mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-8">
-                  <div className="max-w-xl">
-                    <span className="text-[#a89078] uppercase tracking-[0.5em] text-[9px] md:text-[10px] font-bold mb-3 md:mb-6 block">Popular Services</span>
-                    <h3 className="text-4xl md:text-7xl font-serif text-[#2d1b10] italic">Best-selling <br />treatments.</h3>
-                  </div>
-                  <Link to="/services" className="px-8 py-3.5 md:px-12 md:py-5 rounded-full border border-[#2d1b10] text-[#2d1b10] text-[9px] md:text-[10px] font-bold uppercase tracking-widest hover:bg-[#2d1b10] hover:text-white transition-all active:scale-95">
-                    See All Services
-                  </Link>
-                </div>
+        <FacialDeck
+          services={FEATURED}
+          lines={FEATURED_LINES}
+          onChange={(service) => setScene({ material: TREATMENT_LOOK[service.slug!].material, textRight: false })}
+        />
+        {FEATURED.map((service, i) => {
+          const flipped = i % 2 === 0;
+          return (
+            <FeaturedPanel
+              key={service.id}
+              service={service}
+              flipped={flipped}
+              onEnter={() => setScene({ material: TREATMENT_LOOK[service.slug!].material, textRight: flipped })}
+            />
+          );
+        })}
+      </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                  {SERVICES.slice(0, 3).map((s, idx) => (
-                    <motion.div
-                      key={s.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.1, duration: 0.8 }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      className="group"
-                    >
-                      <Link to="/booking" state={{ serviceId: s.id }} aria-label={`Book ${s.title}`} className="block">
-                      <TiltCard className="mb-6 md:mb-8">
-                        <img
-                          src={s.image}
-                          alt={s.altText || s.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full aspect-[4/5] object-cover rounded-[2rem] md:rounded-[3rem] grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700"
-                        />
-                      </TiltCard>
-                      <div className="px-2 md:px-4 space-y-2 md:space-y-3">
-                        <p className="text-[9px] uppercase tracking-widest text-[#a89078] font-bold">{s.category}</p>
-                        <h4 className="text-xl md:text-2xl font-serif text-[#2d1b10]">{s.title}</h4>
-                        <p className="text-[12px] text-[#5c4a3e] opacity-60 font-light italic leading-relaxed line-clamp-2">{s.description}</p>
-                      </div>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PriceList />
+      <BookingChat />
+
+      <section className="bg-[#f6f3f1] text-[#2d1b10] py-20 md:py-36">
+        <h2 className={`max-w-7xl mx-auto px-6 md:px-12 ${HEADING}`}><RiseText lines={['Hair, hands,', 'big days']} /></h2>
+        <div className="mt-10 md:mt-16 md:max-w-7xl md:mx-auto px-6 md:px-12 flex gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 no-scrollbar">
+          {OTHER_SERVICES.map(({ category, text, image }) => (
+            <Link
+              key={category}
+              to="/services"
+              state={{ category }}
+              className="group relative shrink-0 md:shrink w-[74vw] sm:w-[44vw] md:w-0 md:flex-1 md:hover:flex-[2.2] md:focus-visible:flex-[2.2] h-[26rem] md:h-[34rem] rounded-[2rem] overflow-hidden snap-start text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            >
+              <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              <span className="absolute left-6 right-6 bottom-6">
+                <span className="block font-medium text-3xl leading-tight">{category}</span>
+                <span className="block mt-2 text-base text-white/90">{text}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

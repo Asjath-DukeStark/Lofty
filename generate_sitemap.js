@@ -2,7 +2,10 @@
 import fs from 'fs';
 import path from 'path';
 
-// Only list URLs that really open: treatments have no pages of their own yet.
+// Treatment pages are the top-level keys of TREATMENT_DETAILS
+const treatments = fs.readFileSync(path.join(process.cwd(), 'treatments.ts'), 'utf8');
+const treatmentRoutes = [...treatments.matchAll(/^  '([a-z-]+)': \{$/gm)].map(match => `/treatments/${match[1]}`);
+
 const baseUrl = 'https://loftybeautyparlor.com';
 const staticRoutes = [
     '',
@@ -11,7 +14,8 @@ const staticRoutes = [
     '/gallery',
     '/contact',
     '/booking',
-    '/ai-consultant'
+    '/ai-consultant',
+    ...treatmentRoutes
 ];
 
 let sitemap = `<?xml version="1.0" encoding="UTF-8"?>

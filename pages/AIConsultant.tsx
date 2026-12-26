@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { getBeautyAdvice } from '../geminiService';
 import { Camera, Send, Sparkles, User, Bot, Loader2, Trash2, Check, ArrowDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import PageLoader from '../components/PageLoader';
+import PageHero from '../components/PageHero';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -12,7 +12,7 @@ const MarkdownComponents: any = {
     <motion.h1
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="text-xl md:text-2xl font-serif mb-6 mt-4 text-[#2d1b10] flex items-center justify-center gap-3 py-4 border-y border-[#ede3da]/50"
+      className="text-xl md:text-2xl font-semibold mb-6 mt-4 text-[#2d1b10] flex items-center justify-center gap-3 py-4 border-y border-[#ede3da]/50"
     >
       <Sparkles size={18} className="text-[#a89078]" />
       {children}
@@ -23,7 +23,7 @@ const MarkdownComponents: any = {
     <motion.h2
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
-      className="text-lg md:text-xl font-serif mb-3 mt-5 text-[#2d1b10]"
+      className="text-lg md:text-xl font-semibold mb-3 mt-5 text-[#2d1b10]"
     >
       {children}
     </motion.h2>
@@ -32,7 +32,7 @@ const MarkdownComponents: any = {
     <motion.h3
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-sm md:text-md font-serif mb-4 mt-8 text-[#2d1b10] uppercase tracking-[0.25em] border-b border-[#ede3da] pb-2 flex items-center gap-2"
+      className="text-sm md:text-md font-semibold mb-4 mt-8 text-[#2d1b10] uppercase tracking-[0.25em] border-b border-[#ede3da] pb-2 flex items-center gap-2"
     >
       {children}
     </motion.h3>
@@ -42,7 +42,7 @@ const MarkdownComponents: any = {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.1 }}
-      className="mb-4 last:mb-0 leading-relaxed font-light text-[#5c4a3e]"
+      className="mb-4 last:mb-0 leading-relaxed text-[#2d1b10]"
     >
       {children}
     </motion.p>
@@ -77,23 +77,19 @@ const MarkdownComponents: any = {
   em: ({ children }: any) => <em className="italic opacity-80 font-light">{children}</em>,
 };
 
+const QUESTIONS = ['My skin is oily', 'My skin feels dry', 'Which facial before a wedding?', 'It is my first facial'];
+
 const AIConsultant: React.FC = () => {
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string; image?: string }[]>([
-    { role: 'bot', content: "Welcome to your Lofty Beauty analysis. I can help you identify the perfect treatments for your unique skin profile. Feel free to ask a question or share a photo for a detailed consultation." }
+    { role: 'bot', content: "Hello! Ask me about your skin, or share a photo, and I'll suggest treatments at Lofty." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isInitializing, setIsInitializing] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsInitializing(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
 
   const scrollToBottom = (behavior: ScrollBehavior = 'smooth') => {
     if (scrollRef.current) {
@@ -146,62 +142,17 @@ const AIConsultant: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-3 pt-24 pb-44 md:pt-32 md:pb-32">
-      <AnimatePresence mode="wait">
-        {isInitializing ? (
-          <PageLoader key="loader" label="Activating Beauty Core" />
-        ) : (
-          <motion.div
-            key="chat"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Premium Background Graphics */}
-            <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 90, 0],
-                  opacity: [0.03, 0.05, 0.03]
-                }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-20 -left-20 w-96 h-96 bg-[#a89078] rounded-full blur-[100px]"
-              />
-              <motion.div
-                animate={{
-                  scale: [1, 1.5, 1],
-                  x: [0, 50, 0],
-                  opacity: [0.02, 0.04, 0.02]
-                }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute top-1/2 -right-20 w-[500px] h-[500px] bg-[#2d1b10] rounded-full blur-[120px]"
-              />
-            </div>
-
-            {/* Minimalist Header for Mobile Space Optimization */}
-            <div className="text-center mb-6 md:mb-10 px-2 relative z-10">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="inline-flex items-center gap-2 bg-[#2d1b10] text-white px-4 py-2 rounded-full text-[8px] md:text-[9px] font-bold uppercase tracking-[0.3em] mb-4 shadow-xl border border-white/10"
-              >
-                <Sparkles size={12} className="text-[#a89078]" />
-                Aesthetic Intelligence
-              </motion.div>
-              <motion.h1
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="text-4xl md:text-7xl font-serif mb-3 text-[#2d1b10] italic tracking-tight"
-              >
-                Skin Rituals
-              </motion.h1>
-              <p className="text-[#5c4a3e] max-w-sm mx-auto text-[11px] md:text-sm leading-relaxed font-light italic opacity-60">
-                A digital sanctuary for personalized skin consultations guided by advanced analysis.
-              </p>
-            </div>
-
-            <div className="bg-[#fcfaf7]/60 backdrop-blur-[20px] backdrop-saturate-150 rounded-[2rem] md:rounded-[3rem] shadow-[0_30px_80px_-20px_rgba(45,27,16,0.15)] border border-white/20 overflow-hidden flex flex-col h-[calc(100dvh-320px)] md:h-[700px] relative z-10">
+    <div className="bg-[#f6f3f1]">
+      <PageHero material="silver" title={['Ask about', 'your skin']} intro="Ask a question or share a photo, and the AI guide suggests treatments. It is not medical advice.">
+        <div className="mt-8 -mx-6 md:mx-0 px-6 md:px-0 flex gap-2.5 overflow-x-auto no-scrollbar">
+          {QUESTIONS.map((question) => (
+            <button key={question} onClick={() => setInput(question)} className="shrink-0 rounded-full border border-white/60 px-5 py-3 text-base active:scale-95 transition hover:bg-white hover:text-[#2d1b10]">{question}</button>
+          ))}
+        </div>
+      </PageHero>
+      <div className="max-w-4xl mx-auto px-3 md:px-12 py-8 md:py-16">
+          <div>
+            <div className="bg-white rounded-[2rem] border border-[#2d1b10]/15 overflow-hidden flex flex-col h-[70svh] min-h-[26rem] md:h-[700px] relative z-10">
 
               {/* Chat Window - Optimized for Mobile Scrolling */}
               <div
@@ -219,7 +170,7 @@ const AIConsultant: React.FC = () => {
                     <div className={`w-8 h-8 md:w-14 md:h-14 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm border border-[#ede3da] ${m.role === 'user' ? 'bg-[#2d1b10] text-white border-none' : 'bg-white text-[#a89078]'}`}>
                       {m.role === 'user' ? <User className="w-[14px] h-[14px] md:w-[18px] md:h-[18px]" /> : <Bot className="w-[16px] h-[16px] md:w-[22px] md:h-[22px]" />}
                     </div>
-                    <div className={`max-w-[88%] md:max-w-[75%] p-4 md:p-8 rounded-[1.5rem] md:rounded-[2rem] text-[12px] md:text-base leading-relaxed ${m.role === 'user' ? 'bg-[#2d1b10] text-white shadow-lg' : 'bg-white shadow-sm border border-[#ede3da] text-[#2d1b10] font-light italic'}`}>
+                    <div className={`max-w-[88%] md:max-w-[75%] p-4 md:p-8 rounded-[1.5rem] md:rounded-[2rem] text-base leading-relaxed ${m.role === 'user' ? 'bg-[#2d1b10] text-white shadow-lg' : 'bg-[#f6f3f1] text-[#2d1b10]'}`}>
                       {m.image && (
                         <div className="mb-3 md:mb-6 rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white relative group">
                           <img src={m.image} alt="Skin Analysis Reference" className="w-full h-48 md:h-80 object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700" />
@@ -260,8 +211,8 @@ const AIConsultant: React.FC = () => {
                         <motion.div animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ repeat: Infinity, duration: 1.2, delay: 0.2 }} className="w-1.5 h-1.5 bg-[#a89078] rounded-full" />
                         <motion.div animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ repeat: Infinity, duration: 1.2, delay: 0.4 }} className="w-1.5 h-1.5 bg-[#a89078] rounded-full" />
                       </div>
-                      <span className="text-[#2d1b10] text-[9px] md:text-[11px] uppercase tracking-[0.3em] font-bold">
-                        {selectedImage ? "Digital Skin Mapping..." : "Consulting Lofty Experts..."}
+                      <span className="text-[#2d1b10] text-base">
+                        {selectedImage ? "Looking at your photo..." : "Thinking..."}
                       </span>
                     </div>
                   </div>
@@ -304,8 +255,8 @@ const AIConsultant: React.FC = () => {
                         </div>
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[8px] text-[#2d1b10] font-bold uppercase tracking-widest">Image Ready</span>
-                        <span className="text-[10px] text-[#5c4a3e] font-light italic opacity-60">Analysis initialized...</span>
+                        <span className="text-base text-[#2d1b10] font-semibold">Photo ready</span>
+                        <span className="text-sm text-[#5c4a3e]">Press send to share it</span>
                       </div>
                     </div>
                     <button
@@ -331,6 +282,7 @@ const AIConsultant: React.FC = () => {
                   <motion.button
                     whileTap={{ scale: 0.92 }}
                     onClick={() => fileInputRef.current?.click()}
+                    aria-label="Add a photo"
                     className={`p-4 md:p-5 rounded-xl md:rounded-2xl transition-all shadow-sm ${selectedImage ? 'bg-[#2d1b10] text-white' : 'text-[#a89078] bg-[#fcfaf7] hover:bg-[#ede3da]'}`}
                   >
                     <Camera className="w-[20px] h-[20px] md:w-[22px] md:h-[22px]" />
@@ -342,12 +294,13 @@ const AIConsultant: React.FC = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                     placeholder={selectedImage ? "Add details..." : "Ask a question..."}
-                    className="flex-1 bg-[#fcfaf7] border-none focus:ring-1 focus:ring-[#a89078]/30 rounded-xl md:rounded-2xl px-5 md:px-6 py-4 md:py-5 text-[13px] md:text-base outline-none font-light italic text-[#2d1b10]"
+                    className="flex-1 min-w-0 bg-[#fcfaf7] border-none focus:ring-1 focus:ring-[#a89078]/30 rounded-xl md:rounded-2xl px-5 md:px-6 py-4 md:py-5 text-base outline-none text-[#2d1b10] placeholder:text-[#5c4a3e]"
                   />
 
                   <motion.button
                     whileTap={{ scale: 0.92 }}
                     onClick={handleSend}
+                    aria-label="Send"
                     disabled={isLoading || (!input.trim() && !selectedImage)}
                     className="p-4 md:p-5 bg-[#2d1b10] text-white rounded-xl md:rounded-2xl transition-all disabled:opacity-20 shadow-lg flex items-center justify-center"
                   >
@@ -356,9 +309,8 @@ const AIConsultant: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      </div>
     </div>
   );
 };
