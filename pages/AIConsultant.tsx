@@ -127,8 +127,7 @@ const AIConsultant: React.FC = () => {
     setSelectedImage(null);
     setIsLoading(true);
 
-    const base64Image = userImage ? userImage.split(',')[1] : undefined;
-    const response = await getBeautyAdvice(userMessage || "Please analyze this photo and recommend the best Lofty Beauty treatment for my skin type.", base64Image);
+    const response = await getBeautyAdvice(userMessage || "Please analyze this photo and recommend the best Lofty Beauty treatment for my skin type.", userImage || undefined);
 
     setMessages(prev => [...prev, { role: 'bot', content: response }]);
     setIsLoading(false);
@@ -338,6 +337,7 @@ const AIConsultant: React.FC = () => {
 
                   <input
                     type="text"
+                    maxLength={2000}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
