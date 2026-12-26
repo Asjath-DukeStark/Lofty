@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
               className="relative"
             >
               <img
-                src="/images/New Logo.png"
+                src="/images/logo.webp"
                 alt="Lofty Logo"
                 className={`${scrolled ? 'w-8 h-8 md:w-14 md:h-14' : 'w-9 h-9 md:w-18 md:h-18'} rounded-full object-cover transition-all duration-700 shadow-md border-2 border-[#2d1b10]`}
               />
@@ -94,6 +94,7 @@ const Navbar: React.FC = () => {
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setIsOpen(true)}
+            aria-label="Open menu"
             className="p-1 lg:hidden text-[#2d1b10] hover:opacity-50 transition-opacity"
           >
             <Menu size={22} strokeWidth={1.5} />
@@ -112,20 +113,20 @@ const Navbar: React.FC = () => {
           >
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-3">
-                <img src="/images/New Logo.png" alt="Lofty Logo" className="w-10 h-10 rounded-full object-cover border border-[#2d1b10]" />
+                <img src="/images/logo.webp" alt="Lofty Logo" className="w-10 h-10 rounded-full object-cover border border-[#2d1b10]" />
                 <div className="flex flex-col leading-none">
                   <span className="text-lg font-serif font-bold tracking-[0.1em] text-[#2d1b10]">LOFTY</span>
                   <span className="text-[8px] font-serif italic font-light opacity-50 text-[#2d1b10] tracking-widest mt-0.5">BEAUTY</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 text-[#2d1b10]">
-                <Link to="/services" onClick={() => setIsOpen(false)} className="hover:text-[#a89078] transition-colors">
+                <Link to="/services" onClick={() => setIsOpen(false)} aria-label="Search services" className="hover:text-[#a89078] transition-colors">
                   <Search size={20} strokeWidth={1.5} />
                 </Link>
-                <Link to="/booking" onClick={() => setIsOpen(false)} className="hover:text-[#a89078] transition-colors">
+                <Link to="/booking" onClick={() => setIsOpen(false)} aria-label="Book now" className="hover:text-[#a89078] transition-colors">
                   <ShoppingBag size={20} strokeWidth={1.5} />
                 </Link>
-                <button onClick={() => setIsOpen(false)} className="p-1 hover:text-[#a89078] transition-colors">
+                <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="p-1 hover:text-[#a89078] transition-colors">
                   <X size={24} strokeWidth={1} />
                 </button>
               </div>

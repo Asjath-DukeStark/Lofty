@@ -2,17 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 
-// Minimal extraction of slugs from constants.tsx
-const constantsPath = path.join(process.cwd(), 'constants.tsx');
-const content = fs.readFileSync(constantsPath, 'utf8');
-
-const slugs = [];
-const regex = /slug:\s*'([^']+)'/g;
-let match;
-while ((match = regex.exec(content)) !== null) {
-    slugs.push(match[1]);
-}
-
+// Only list URLs that really open: treatments have no pages of their own yet.
 const baseUrl = 'https://loftybeautyparlor.com';
 const staticRoutes = [
     '',
@@ -37,18 +27,8 @@ staticRoutes.forEach(route => {
   </url>`;
 });
 
-// Service Routes
-slugs.forEach(slug => {
-    sitemap += `
-  <url>
-    <loc>${baseUrl}/${slug}</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>`;
-});
-
 sitemap += `
 </urlset>`;
 
 fs.writeFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), sitemap);
-console.log(`Generated sitemap.xml with ${staticRoutes.length + slugs.length} URLs.`);
+console.log(`Generated sitemap.xml with ${staticRoutes.length} URLs.`);

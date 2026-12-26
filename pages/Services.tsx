@@ -193,6 +193,7 @@ const Services: React.FC = () => {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.8 }}
                           onClick={() => setSearchTerm('')}
+                          aria-label="Clear search"
                           className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-[#a89078] hover:text-[#2d1b10] bg-[#fcfaf7] rounded-full transition-all"
                         >
                           <X size={14} />
@@ -316,6 +317,8 @@ const Services: React.FC = () => {
                               initial={{ scale: 1.1 }}
                               src={service.image}
                               alt={service.altText || service.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover transition-all duration-[1.5s] ease-[0.16,1,0.3,1] group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#2d1b10]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />

@@ -27,7 +27,7 @@ const About: React.FC = () => {
             {/* Hero */}
             <section className="bg-[#f7f1eb] py-32 md:py-48 mb-32 relative overflow-hidden rounded-b-[5rem]">
               <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover" alt="" />
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=60&w=1200&auto=format&fit=crop" className="w-full h-full object-cover" alt="" />
               </div>
               <div className="max-w-7xl mx-auto px-8 text-center relative z-10">
                 <motion.span
@@ -66,8 +66,12 @@ const About: React.FC = () => {
                 className="relative"
               >
                 <img
-                  src="/images/about_philosophy.jpg"
+                  src="/images/about_philosophy.webp"
                   alt="Spa Detail"
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="rounded-[4rem] shadow-3xl relative z-10"
                 />
               </motion.div>

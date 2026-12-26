@@ -58,6 +58,7 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, isOpen, onClose })
                             {/* Close Button */}
                             <button
                                 onClick={onClose}
+                                aria-label="Close"
                                 className="absolute top-4 right-4 z-20 p-2 bg-white/80 backdrop-blur rounded-full text-[#2d1b10] hover:bg-[#2d1b10] hover:text-white transition-all shadow-sm"
                             >
                                 <X size={20} />

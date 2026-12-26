@@ -12,7 +12,7 @@ export const SERVICES: Service[] = [
     price: 'Free',
     duration: '-',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/skin-care-advice-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/skin-care-advice-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Skin Care Advice at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -23,7 +23,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3000',
     duration: '30 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/clean-up-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/clean-up-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Clean Up at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -34,7 +34,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3800',
     duration: '45 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/normal-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/normal-facial-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Normal Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000',
     duration: '80 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/whitening-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/whitening-facial-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Whitening Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 4000',
     duration: '45 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/high-frequency-special-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/high-frequency-special-facial-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional High-Frequency Special Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -68,7 +68,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000',
     duration: '60 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/pimple-treatment-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/pimple-treatment-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Pimple Treatment at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -79,7 +79,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000',
     duration: '60 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/acne-treatment-high-frequency-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/acne-treatment-high-frequency-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Acne Treatment (High-Frequency) at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -90,7 +90,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5500',
     duration: '60 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/pigmentation-treatment-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/pigmentation-treatment-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Pigmentation Treatment at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -101,7 +101,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 6500',
     duration: '60 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/galvanic-treatment-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/galvanic-treatment-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Galvanic Treatment at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -112,7 +112,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 4500',
     duration: '30 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/dark-spot-removal-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/dark-spot-removal-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Dark Spot Removal at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -123,7 +123,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 6500',
     duration: '90 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/gold-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/gold-facial-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Gold Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -135,7 +135,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 7000',
     duration: '90 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/pearl-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/pearl-facial-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Pearl Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -146,7 +146,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 7000',
     duration: '90 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/silver-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/silver-facial-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Silver Facial at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -157,7 +157,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 14000',
     duration: '120 min',
     category: ServiceCategory.SKIN,
-    image: '/images/new_services/hydra-facial-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hydra-facial-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Hydra facial at Lofty Beauty Parlor in Akkaraipattu'
   },
 
@@ -170,7 +170,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 300 - 1800',
     duration: '-',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/hair-cutting-all-types-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hair-cutting-all-types-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Hair Cutting (All Types) at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -182,7 +182,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3500',
     duration: '45 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/shampoo-conditioner-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/shampoo-conditioner-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Shampoo & Conditioner at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -193,7 +193,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5500',
     duration: '90 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/dandruff-treatment-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/dandruff-treatment-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Dandruff Treatment at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -204,7 +204,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000',
     duration: '90 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/hot-oil-massage-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hot-oil-massage-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Hot Oil Massage at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -215,7 +215,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000',
     duration: '60 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/hair-spa-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hair-spa-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Hair Spa at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -227,7 +227,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5500',
     duration: '120 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/henna-treatment-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/henna-treatment-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Henna Treatment at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -238,7 +238,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 4000 - 9000',
     duration: '120 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/hair-coloring-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hair-coloring-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Hair Coloring at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -249,7 +249,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 8000',
     duration: '150 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/perming-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/perming-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Perming at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -260,7 +260,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 18000 - 25000',
     duration: '240 min',
     category: ServiceCategory.HAIR,
-    image: '/images/new_services/hair-ironing-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/hair-ironing-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Hair Ironing at Lofty Beauty Parlor in Akkaraipattu'
   },
 
@@ -273,7 +273,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5500',
     duration: '45 min',
     category: ServiceCategory.HAND_FOOT,
-    image: '/images/new_services/manicure-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/manicure-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Manicure at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -284,7 +284,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 6500',
     duration: '45 min',
     category: ServiceCategory.HAND_FOOT,
-    image: '/images/new_services/pedicure-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/pedicure-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Pedicure at Lofty Beauty Parlor in Akkaraipattu'
   },
 
@@ -297,7 +297,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3000',
     duration: '45 min',
     category: ServiceCategory.MAKEUP,
-    image: '/images/new_services/normal-makeup-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/normal-makeup-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Normal Makeup at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -308,7 +308,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 25000',
     duration: '180 min',
     category: ServiceCategory.MAKEUP,
-    image: '/images/new_services/air-brush-makeup-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/air-brush-makeup-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Air Brush Makeup at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -319,7 +319,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 16000',
     duration: '120 min',
     category: ServiceCategory.MAKEUP,
-    image: '/images/new_services/mehndi-makeup-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/mehndi-makeup-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Mehndi Makeup at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -330,7 +330,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 22000',
     duration: '180 min',
     category: ServiceCategory.MAKEUP,
-    image: '/images/new_services/wedding-makeup-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/wedding-makeup-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Wedding Makeup at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -342,7 +342,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 18000',
     duration: '150 min',
     category: ServiceCategory.MAKEUP,
-    image: '/images/new_services/walima-makeup-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/walima-makeup-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Walima Makeup at Lofty Beauty Parlor in Akkaraipattu'
   },
 
@@ -355,7 +355,7 @@ export const SERVICES: Service[] = [
     price: 'Available',
     duration: '-',
     category: ServiceCategory.BRIDAL,
-    image: '/images/new_services/rental-bridal-dress-bouquet-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/rental-bridal-dress-bouquet-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Rental Bridal Dress & Bouquet at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -366,7 +366,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3000',
     duration: '60 min',
     category: ServiceCategory.BRIDAL,
-    image: '/images/new_services/saree-wearing-7-methods-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/saree-wearing-7-methods-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Saree Wearing (7 Methods) at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -377,7 +377,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 5000 - 9000',
     duration: '-',
     category: ServiceCategory.BRIDAL,
-    image: '/images/new_services/customised-bouquet-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/customised-bouquet-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Customised Bouquet at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -388,7 +388,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 1000 - 18000',
     duration: '-',
     category: ServiceCategory.BRIDAL,
-    image: '/images/new_services/bridal-car-decoration-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/bridal-car-decoration-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Bridal Car Decoration at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -399,7 +399,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 3000 - 20000',
     duration: '-',
     category: ServiceCategory.BRIDAL,
-    image: '/images/new_services/wedding-cake-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/wedding-cake-lofty-beauty-parlor-akkaraipattu.webp',
     isPopular: true,
     altText: 'Professional Wedding Cake at Lofty Beauty Parlor in Akkaraipattu'
   },
@@ -413,7 +413,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 8000 - 100000',
     duration: '-',
     category: ServiceCategory.MARAVA,
-    image: '/images/new_services/marava-box-making-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/marava-box-making-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Marava (Box Making) at Lofty Beauty Parlor in Akkaraipattu'
   },
   {
@@ -424,7 +424,7 @@ export const SERVICES: Service[] = [
     price: 'LKR 500 - 5000',
     duration: '-',
     category: ServiceCategory.MARAVA,
-    image: '/images/new_services/marava-rental-lofty-beauty-parlor-akkaraipattu.jpg',
+    image: '/images/new_services/marava-rental-lofty-beauty-parlor-akkaraipattu.webp',
     altText: 'Professional Marava Rental at Lofty Beauty Parlor in Akkaraipattu'
   }
 ];
@@ -457,4 +457,10 @@ export const CONTACT_INFO = {
     instagram: 'https://instagram.com/loft_beauty_parlor',
     facebook: 'https://www.facebook.com/profile.php?id=100064346132290'
   }
+};
+
+export const CONTACT_LINKS = {
+  phone: `tel:${CONTACT_INFO.phone.replace(/[^0-9+]/g, '')}`,
+  email: `mailto:${CONTACT_INFO.email}`,
+  map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Lofty Beauty Parlour, ${CONTACT_INFO.address}`)}`
 };

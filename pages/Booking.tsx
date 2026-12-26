@@ -17,7 +17,6 @@ const Booking: React.FC = () => {
   const [bookingTime, setBookingTime] = useState('Morning (09:00 - 12:00)');
   const [userName, setUserName] = useState('');
   const [userNotes, setUserNotes] = useState('');
-  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error' | 'no_url'>('idle');
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -63,18 +62,12 @@ const Booking: React.FC = () => {
     return { price, duration };
   }, [selectedData]);
 
-  const getSafeDate = () => {
-    if (bookingDate) return bookingDate;
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  };
+  // Today's date in Sri Lanka as YYYY-MM-DD, so past days can't be picked.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Colombo' });
+  const canConfirm = bookingDate >= today && userName.trim() !== '';
 
   const generateGoogleCalendarLink = () => {
-    const safeDate = getSafeDate();
-    const dateStr = safeDate.replace(/-/g, ''); // "YYYYMMDD"
+    const dateStr = bookingDate.replace(/-/g, ''); // "YYYYMMDD"
     let startHour = "09";
     let endHour = "12";
     
@@ -105,14 +98,8 @@ const Booking: React.FC = () => {
 
   const syncToGoogleCalendar = async () => {
     const url = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
-    if (!url) {
-      setSyncStatus('no_url');
-      return;
-    }
+    if (!url) return;
 
-    setSyncStatus('syncing');
-
-    const safeDate = getSafeDate();
     let startHour = "09:00:00";
     let endHour = "12:00:00";
     
@@ -124,8 +111,8 @@ const Booking: React.FC = () => {
       endHour = "19:00:00";
     }
     
-    const startTimeIso = `${safeDate}T${startHour}`;
-    const endTimeIso = `${safeDate}T${endHour}`;
+    const startTimeIso = `${bookingDate}T${startHour}`;
+    const endTimeIso = `${bookingDate}T${endHour}`;
 
     try {
       await fetch(url, {
@@ -145,17 +132,14 @@ const Booking: React.FC = () => {
         })
       });
       console.log("Calendar sync triggered in background");
-      setSyncStatus('success');
     } catch (e) {
       console.error("Error triggering calendar sync:", e);
-      setSyncStatus('error');
     }
   };
 
   const generateWhatsAppLink = () => {
     const cleanPhone = CONTACT_INFO.phone.replace(/[^0-9]/g, '');
     const serviceList = selectedData.map(s => `• ${s.title} (${s.price})`).join('\n');
-    const safeDate = getSafeDate();
     // const calLink = generateGoogleCalendarLink(); // Temporarily disabled backup calendar link
 
     const message = `Hello Lofty Beauty! I'd like to book a ritual journey.
@@ -164,7 +148,7 @@ const Booking: React.FC = () => {
 ${serviceList}
 
 *Details:*
-• Date: ${safeDate}
+• Date: ${bookingDate}
 • Time: ${bookingTime}
 • Name: ${userName || 'Not specified'}
 • Total: LKR ${totals.price}
@@ -347,6 +331,8 @@ I'm looking forward to my visit!`;
                           <label className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.4em] text-[#a89078] ml-2">Preferred Date</label>
                           <input
                             type="date"
+                            aria-label="Preferred date"
+                            min={today}
                             value={bookingDate}
                             onChange={(e) => setBookingDate(e.target.value)}
                             className="w-full bg-[#fcfaf7] border border-[#ede3da] rounded-xl px-6 py-4 outline-none focus:ring-1 focus:ring-[#2d1b10] text-sm appearance-none"
@@ -386,9 +372,15 @@ I'm looking forward to my visit!`;
                         </div>
                       </div>
 
+                      {!canConfirm && (
+                        <p className="text-sm text-[#5c4a3e] text-center">
+                          {bookingDate && bookingDate < today ? 'Please choose today or a later date.' : 'Please add your preferred date and name to continue.'}
+                        </p>
+                      )}
+
                       <div className="flex flex-col-reverse md:flex-row gap-4 pt-6 md:pt-10">
                         <button onClick={() => setStep(1)} className="w-full md:flex-1 bg-[#f7f1eb] text-[#2d1b10] py-5 md:py-6 rounded-2xl font-bold uppercase tracking-widest text-[9px] md:text-[10px] flex items-center justify-center gap-2 hover:bg-[#ede3da] transition-all active:scale-95"><ChevronLeft size={16} /> Edit Rituals</button>
-                        <button onClick={handleFinalConfirm} className="w-full md:flex-[2] bg-[#2d1b10] text-white py-5 md:py-6 rounded-2xl font-bold uppercase tracking-widest text-[9px] md:text-[10px] shadow-xl active:scale-95 transition-all">Confirm Journey</button>
+                        <button onClick={handleFinalConfirm} disabled={!canConfirm} className="disabled:opacity-40 disabled:cursor-not-allowed w-full md:flex-[2] bg-[#2d1b10] text-white py-5 md:py-6 rounded-2xl font-bold uppercase tracking-widest text-[9px] md:text-[10px] shadow-xl active:scale-95 transition-all">Confirm Journey</button>
                       </div>
                     </motion.div>
                   )}
@@ -439,48 +431,6 @@ I'm looking forward to my visit!`;
                           </div>
                         </div>
                       </div>
-
-                      {/* Calendar Sync Status Feedback */}
-                      {syncStatus !== 'idle' && (
-                        <div className="max-w-md mx-auto text-center py-4 px-6 rounded-2xl border text-xs md:text-sm font-medium transition-all shadow-sm bg-white border-[#ede3da] space-y-1">
-                          {syncStatus === 'syncing' && (
-                            <div className="text-[#a89078] flex items-center justify-center gap-3 py-1">
-                              <span className="w-4 h-4 border-2 border-[#a89078] border-t-transparent rounded-full animate-spin"></span>
-                              <span className="font-semibold uppercase tracking-wider text-[10px]">Syncing sanctuary calendar...</span>
-                            </div>
-                          )}
-                          {syncStatus === 'success' && (
-                            <div className="text-[#2b5c3f] flex flex-col items-center gap-1">
-                              <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[10px] text-[#2b5c3f]">
-                                <Check size={12} className="stroke-[3px]" /> Event Auto-Synced
-                              </div>
-                              <p className="text-[11px] text-[#5c7a65] font-light italic">
-                                Your business calendar has been automatically updated with a 2-hour reminder!
-                              </p>
-                            </div>
-                          )}
-                          {syncStatus === 'error' && (
-                            <div className="text-[#842029] flex flex-col items-center gap-1">
-                              <div className="font-bold uppercase tracking-wider text-[10px] text-[#842029]">
-                                ⚠️ Sync Notice
-                              </div>
-                              <p className="text-[11px] text-[#a04e56] font-light italic">
-                                Background sync was attempted. Please check your calendar in a few moments if the event is not visible yet.
-                              </p>
-                            </div>
-                          )}
-                          {syncStatus === 'no_url' && (
-                            <div className="text-[#5c4a3e] flex flex-col items-center gap-1">
-                              <div className="font-bold uppercase tracking-wider text-[10px] text-[#a89078]">
-                                💡 Setup Auto-Sync
-                              </div>
-                              <p className="text-[11px] text-[#8c786a] font-light italic">
-                                Configure VITE_GOOGLE_SCRIPT_URL in .env to automate booking entries & alerts!
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      )}
 
                       <div className="flex flex-col gap-3 pt-4">
                         <a
