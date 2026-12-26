@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
           <img src="/images/New Logo.png" alt="Lofty Logo" className="w-16 h-16 rounded-full object-cover border border-[#a89078]/20" />
           <h3 className="text-[#fcfaf7] text-2xl font-serif mb-8 uppercase tracking-[0.3em] font-light">Lofty Beauty</h3>
           <p className="mb-8 leading-relaxed opacity-70 font-light text-sm">
-            Grounded aesthetics for the modern soul. Premium skincare and wellness protocols in the heart of Vienna.
+            Grounded aesthetics for the modern soul. Premium skincare and wellness protocols in Akkaraipattu.
           </p>
           <div className="flex space-x-6">
             <a href={CONTACT_INFO.socials.instagram} className="hover:text-white transition-colors duration-300">
@@ -63,9 +63,9 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase tracking-[0.4em] opacity-40">
         <div>&copy; {new Date().getFullYear()} Lofty Beauty Parlour.</div>
         <div className="flex items-center gap-4">
-          <span>Vienna</span>
+          <span>Akkaraipattu</span>
           <div className="w-1 h-1 bg-[#a89078] rounded-full" />
-          <span>Austria</span>
+          <span>Sri Lanka</span>
         </div>
       </div>
     </footer>

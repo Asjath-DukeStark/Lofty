@@ -13,8 +13,8 @@ const HERO_SLIDES = [
     image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=2070&auto=format&fit=crop",
     title: "Total",
     subtitle: "Peace",
-    tagline: "VIENNA'S BEST BEAUTY SALON",
-    description: "Enjoy a moment of quiet and relaxation in the city center."
+    tagline: "YOUR BEAUTY PARLOUR IN AKKARAIPATTU",
+    description: "Enjoy a moment of quiet and relaxation."
   },
   {
     id: 2,
