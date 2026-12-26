@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { CONTACT_INFO } from '../constants';
+import { CONTACT_INFO, CONTACT_LINKS } from '../constants';
 import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
 
 const LogoIcon = ({ className = "w-6 h-6", color = "currentColor" }) => (
@@ -15,16 +15,16 @@ const Footer: React.FC = () => {
     <footer className="bg-[#2d1b10] text-[#a89078] py-24">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-16">
         <div className="flex flex-col items-start">
-          <img src="/images/New Logo.png" alt="Lofty Logo" className="w-16 h-16 rounded-full object-cover border border-[#a89078]/20" />
+          <img src="/images/logo.webp" alt="Lofty Logo" className="w-16 h-16 rounded-full object-cover border border-[#a89078]/20" />
           <h3 className="text-[#fcfaf7] text-2xl font-serif mb-8 uppercase tracking-[0.3em] font-light">Lofty Beauty</h3>
           <p className="mb-8 leading-relaxed opacity-70 font-light text-sm">
             Grounded aesthetics for the modern soul. Premium skincare and wellness protocols in Akkaraipattu.
           </p>
           <div className="flex space-x-6">
-            <a href={CONTACT_INFO.socials.instagram} className="hover:text-white transition-colors duration-300">
+            <a href={CONTACT_INFO.socials.instagram} aria-label="Instagram" className="hover:text-white transition-colors duration-300">
               <Instagram size={20} />
             </a>
-            <a href={CONTACT_INFO.socials.facebook} className="hover:text-white transition-colors duration-300">
+            <a href={CONTACT_INFO.socials.facebook} aria-label="Facebook" className="hover:text-white transition-colors duration-300">
               <Facebook size={20} />
             </a>
           </div>
@@ -35,15 +35,15 @@ const Footer: React.FC = () => {
           <ul className="space-y-6 text-sm font-light">
             <li className="flex items-start space-x-4">
               <MapPin size={18} className="mt-1 flex-shrink-0 text-[#fcfaf7]/30" />
-              <span>{CONTACT_INFO.address}</span>
+              <a href={CONTACT_LINKS.map} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{CONTACT_INFO.address}</a>
             </li>
             <li className="flex items-center space-x-4">
               <Phone size={18} className="flex-shrink-0 text-[#fcfaf7]/30" />
-              <span>{CONTACT_INFO.phone}</span>
+              <a href={CONTACT_LINKS.phone} className="hover:text-white transition-colors">{CONTACT_INFO.phone}</a>
             </li>
             <li className="flex items-center space-x-4">
               <Mail size={18} className="flex-shrink-0 text-[#fcfaf7]/30" />
-              <span>{CONTACT_INFO.email}</span>
+              <a href={CONTACT_LINKS.email} className="hover:text-white transition-colors break-all">{CONTACT_INFO.email}</a>
             </li>
           </ul>
         </div>

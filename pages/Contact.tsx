@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { CONTACT_INFO } from '../constants';
+import { CONTACT_INFO, CONTACT_LINKS } from '../constants';
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageLoader from '../components/PageLoader';
@@ -53,9 +53,9 @@ const Contact: React.FC = () => {
               <div className="space-y-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {[
-                    { icon: Phone, label: "Call Us", value: CONTACT_INFO.phone },
-                    { icon: Mail, label: "Email Us", value: CONTACT_INFO.email },
-                    { icon: MapPin, label: "Find Us", value: CONTACT_INFO.address, full: true }
+                    { icon: Phone, label: "Call Us", value: CONTACT_INFO.phone, href: CONTACT_LINKS.phone },
+                    { icon: Mail, label: "Email Us", value: CONTACT_INFO.email, href: CONTACT_LINKS.email },
+                    { icon: MapPin, label: "Find Us", value: CONTACT_INFO.address, href: CONTACT_LINKS.map, full: true }
                   ].map((item, i) => (
                     <motion.div
                       key={i}
@@ -68,7 +68,7 @@ const Contact: React.FC = () => {
                         <item.icon size={24} strokeWidth={1.5} />
                       </div>
                       <h3 className="font-bold uppercase tracking-[0.3em] text-[10px] text-[#a89078] mb-3">{item.label}</h3>
-                      <p className="text-[#2d1b10] font-serif text-lg italic break-all">{item.value}</p>
+                      <a href={item.href} className="block text-[#2d1b10] font-serif text-lg italic break-words underline decoration-[#a89078]/40 underline-offset-4">{item.value}</a>
                     </motion.div>
                   ))}
                 </div>

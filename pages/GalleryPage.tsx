@@ -5,49 +5,65 @@ import { MapPin } from 'lucide-react';
 
 const GALLERY_IMAGES = [
     {
-        src: '/images/gallery/aesthetic-makeup-beauty-portfolio.jpg',
+        src: '/images/gallery/aesthetic-makeup-beauty-portfolio.webp',
+        width: 736,
+        height: 1104,
         alt: 'Professional Makeup & Beauty Portfolio - Lofty Beauty Parlor',
         title: 'Makeup Artistry',
         category: 'Makeup'
     },
     {
-        src: '/images/gallery/eyebrow-threading-artist-studio.jpg',
+        src: '/images/gallery/eyebrow-threading-artist-studio.webp',
+        width: 735,
+        height: 1103,
         alt: 'Eyebrow Threading & Shaping - Precision Brow Art',
         title: 'Precision Brows',
         category: 'Threading'
     },
     {
-        src: '/images/gallery/hair-salon-styling-session.jpg',
+        src: '/images/gallery/hair-salon-styling-session.webp',
+        width: 736,
+        height: 1102,
         alt: 'Advanced Hair Styling & Personal Branding',
         title: 'Hair Styling',
         category: 'Hair'
     },
     {
-        src: '/images/gallery/professional-threading-service.jpg',
+        src: '/images/gallery/professional-threading-service.webp',
+        width: 736,
+        height: 1102,
         alt: 'Expert Threading Techniques',
         title: 'Threading Expert',
         category: 'Threading'
     },
     {
-        src: '/images/gallery/lofty-beauty-parlor-interior-1.jpg',
+        src: '/images/gallery/lofty-beauty-parlor-interior-1.webp',
+        width: 736,
+        height: 1104,
         alt: 'Lofty Beauty Parlor - Elegant Interior & Ambiance',
         title: 'Main Salon',
         category: 'Interior'
     },
     {
-        src: '/images/gallery/lofty-beauty-parlor-interior-2.jpg',
+        src: '/images/gallery/lofty-beauty-parlor-interior-2.webp',
+        width: 621,
+        height: 1200,
         alt: 'Relaxing Facial Treatment Room',
         title: 'Treatment Room',
         category: 'Interior'
     },
     {
-        src: '/images/gallery/lofty-beauty-facial-treatment.jpg',
+        src: '/images/gallery/lofty-beauty-facial-treatment.webp',
+        width: 736,
+        height: 1308,
         alt: 'Rejuvenating Facial Treatments',
         title: 'Facial Therapy',
         category: 'Skin Care'
     },
     {
-        src: '/images/gallery/lofty-beauty-hair-treatment.jpg',
+        src: '/images/gallery/lofty-beauty-hair-treatment.webp',
+        width: 736,
+        height: 1106,
         alt: 'Keratin & Deep Conditioning Hair Treatments',
         title: 'Hair Care',
         category: 'Hair'
@@ -86,6 +102,10 @@ const Gallery: React.FC = () => {
                             <img
                                 src={image.src}
                                 alt={image.alt}
+                                width={image.width}
+                                height={image.height}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#2d1b10]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">

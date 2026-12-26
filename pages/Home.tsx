@@ -10,7 +10,7 @@ import PageLoader from '../components/PageLoader';
 const HERO_SLIDES = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=2070&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35",
     title: "Total",
     subtitle: "Peace",
     tagline: "YOUR BEAUTY PARLOUR IN AKKARAIPATTU",
@@ -18,7 +18,7 @@ const HERO_SLIDES = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1552693673-1bf958298935?q=80&w=2073&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1552693673-1bf958298935",
     title: "Skin",
     subtitle: "Health",
     tagline: "EXPERT SKINCARE TREATMENTS",
@@ -26,13 +26,16 @@ const HERO_SLIDES = [
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=2070&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f",
     title: "Custom",
     subtitle: "Style",
     tagline: "PROFESSIONAL HAIR & BEAUTY",
     description: "Personalized beauty services that make you look your best."
   }
 ];
+
+const heroUrl = (image: string, width: number) => `${image}?q=70&w=${width}&auto=format&fit=crop`;
+const HERO_WIDTHS = [640, 960, 1440, 2000];
 
 const Home: React.FC = () => {
   const [isInitializing, setIsInitializing] = useState(false);
@@ -140,7 +143,7 @@ const Home: React.FC = () => {
             transition={{ duration: 0.8 }}
           >
             {/* Hero Section - Optimized for Mobile Swipe */}
-            <section className="relative h-[82dvh] md:h-[100dvh] flex items-center justify-center overflow-hidden touch-none">
+            <section className="relative h-[82dvh] md:h-[100dvh] flex items-center justify-center overflow-hidden touch-pan-y">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentSlide}
@@ -156,7 +159,10 @@ const Home: React.FC = () => {
                   className="absolute inset-0 cursor-grab active:cursor-grabbing"
                 >
                   <img
-                    src={HERO_SLIDES[currentSlide].image}
+                    src={heroUrl(HERO_SLIDES[currentSlide].image, 1440)}
+                    srcSet={HERO_WIDTHS.map((w) => `${heroUrl(HERO_SLIDES[currentSlide].image, w)} ${w}w`).join(', ')}
+                    sizes="100vw"
+                    fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
                     alt={HERO_SLIDES[currentSlide].title}
                     className="w-full h-full object-cover pointer-events-none select-none"
                   />
@@ -233,6 +239,7 @@ const Home: React.FC = () => {
                       setCurrentSlide(idx);
                       resetTimer();
                     }}
+                    aria-label={`Show slide ${idx + 1}`}
                     className="p-3 outline-none touch-manipulation"
                   >
                     <div className={`transition-all duration-500 ease-out ${currentSlide === idx
@@ -290,12 +297,15 @@ const Home: React.FC = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.1, duration: 0.8 }}
                       viewport={{ once: true, margin: "-50px" }}
-                      className="group cursor-pointer"
+                      className="group"
                     >
+                      <Link to="/booking" state={{ serviceId: s.id }} aria-label={`Book ${s.title}`} className="block">
                       <TiltCard className="mb-6 md:mb-8">
                         <img
                           src={s.image}
-                          alt={s.title}
+                          alt={s.altText || s.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full aspect-[4/5] object-cover rounded-[2rem] md:rounded-[3rem] grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700"
                         />
                       </TiltCard>
@@ -304,6 +314,7 @@ const Home: React.FC = () => {
                         <h4 className="text-xl md:text-2xl font-serif text-[#2d1b10]">{s.title}</h4>
                         <p className="text-[12px] text-[#5c4a3e] opacity-60 font-light italic leading-relaxed line-clamp-2">{s.description}</p>
                       </div>
+                      </Link>
                     </motion.div>
                   ))}
                 </div>

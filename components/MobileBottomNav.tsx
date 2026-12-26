@@ -33,6 +33,7 @@ const MobileBottomNav: React.FC = () => {
               <Link
                 key={item.path}
                 to={item.path}
+                aria-label={item.name}
                 className="relative flex items-center justify-center outline-none touch-manipulation group shrink-0"
               >
                 <motion.div

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -8,10 +8,16 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import About from './pages/About';
-import AIConsultant from './pages/AIConsultant';
 import Contact from './pages/Contact';
 import Booking from './pages/Booking';
 import Gallery from './pages/GalleryPage';
+import PageLoader from './components/PageLoader';
+import { usePageMeta } from './pageMeta';
+
+// The chat and its libraries are over half the site's code, so only load them on that page.
+const AIConsultant = lazy(() => import('./pages/AIConsultant'));
+
+const SPLASH_SEEN_KEY = 'lofty-splash-seen';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -27,7 +33,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
       initial={{ opacity: 1 }}
       exit={{
         y: "-100%",
-        transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] }
+        transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] }
       }}
       className="fixed inset-0 z-[1000] bg-[#2d1b10] flex flex-col items-center justify-center overflow-hidden"
     >
@@ -35,7 +41,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12 relative"
         >
           <div className="relative">
@@ -44,7 +50,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               className="absolute inset-[-20px] border border-[#a89078]/20 rounded-full"
             />
-            <img src="/images/New Logo.png" alt="Lofty" className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover relative z-10 shadow-2xl border-4 border-[#a89078]" />
+            <img src="/images/logo.webp" alt="Lofty" className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover relative z-10 shadow-2xl border-4 border-[#a89078]" />
           </div>
         </motion.div>
 
@@ -52,7 +58,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
           <motion.div
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
-            transition={{ delay: 0.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl md:text-7xl font-serif text-[#fcfaf7] tracking-[0.25em] flex items-center gap-4"
           >
             <span>LOFTY</span>
@@ -70,7 +76,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
+        transition={{ delay: 0.1, duration: 0.4 }}
         className="flex flex-col items-center gap-4"
       >
         <span className="text-[10px] uppercase tracking-[0.8em] text-[#a89078] font-bold">
@@ -79,7 +85,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: "160px" }}
-          transition={{ delay: 0.9, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           onAnimationComplete={onComplete}
           className="h-[1px] bg-[#a89078]/40"
         />
@@ -92,6 +98,7 @@ const SplashIntro = ({ onComplete }: { onComplete: () => void }) => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  usePageMeta(location.pathname);
 
   return (
     <AnimatePresence mode="wait">
@@ -107,7 +114,7 @@ const AnimatedRoutes = () => {
           <Route path="/services" element={<Services />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
-          <Route path="/ai-consultant" element={<AIConsultant />} />
+          <Route path="/ai-consultant" element={<Suspense fallback={<PageLoader label="Loading" />}><AIConsultant /></Suspense>} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/booking" element={<Booking />} />
         </Routes>
@@ -117,13 +124,29 @@ const AnimatedRoutes = () => {
 };
 
 const App: React.FC = () => {
-  const [initialLoad, setInitialLoad] = useState(true);
+  // Show the intro once per visit, and only to people who arrive on the home page.
+  const [initialLoad, setInitialLoad] = useState(() => {
+    try {
+      return window.location.pathname === '/' && !sessionStorage.getItem(SPLASH_SEEN_KEY);
+    } catch {
+      return false;
+    }
+  });
+
+  const finishSplash = () => {
+    try {
+      sessionStorage.setItem(SPLASH_SEEN_KEY, '1');
+    } catch {
+      // Storage can be blocked; the intro just shows again next time.
+    }
+    setInitialLoad(false);
+  };
 
   return (
     <Router>
       <ScrollToTop />
       <AnimatePresence>
-        {initialLoad && <SplashIntro onComplete={() => setInitialLoad(false)} />}
+        {initialLoad && <SplashIntro onComplete={finishSplash} />}
       </AnimatePresence>
 
       <div className={`flex flex-col min-h-screen bg-[#fcfaf7] selection:bg-[#3d2b1f] selection:text-[#fcfaf7] transition-opacity duration-700 ${initialLoad ? 'opacity-0' : 'opacity-100'}`}>
