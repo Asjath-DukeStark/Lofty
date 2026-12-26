@@ -78,7 +78,7 @@ const About: React.FC = () => {
                   <h2 className="text-5xl md:text-7xl font-serif text-[#2d1b10] leading-tight italic">Simple, Natural <br /><span className="font-light text-4xl md:text-5xl">and Expert Care.</span></h2>
                 </motion.div>
                 <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="text-[#5c4a3e] leading-relaxed text-xl font-light opacity-90">
-                  Lofty Beauty started in Vienna because we wanted to offer a friendly, warm place for beauty care. We use natural products and expert skills to help your skin stay healthy and glowing.
+                  We started Lofty Beauty because we wanted to offer a friendly, warm place for beauty care. We use natural products and expert skills to help your skin stay healthy and glowing.
                 </motion.p>
                 <div className="grid grid-cols-2 gap-16 pt-8">
                   <div className="space-y-6">

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(services|gallery|about|ai-consultant|contact|booking)",
+      "destination": "/index.html"
+    }
+  ]
+}
