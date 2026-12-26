@@ -58,7 +58,7 @@ const App: React.FC = () => (
   <Router>
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen bg-[#fcfaf7] selection:bg-[#3d2b1f] selection:text-[#fcfaf7]">
+      <div className="flex flex-col min-h-screen bg-[#f6f3f1] selection:bg-[#3d2b1f] selection:text-[#fcfaf7]">
         <Navbar />
         <main className="flex-grow">
           <AnimatedRoutes />

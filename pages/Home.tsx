@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import FacialDeck from '../components/FacialDeck';
 import Material, { MaterialName } from '../components/Material';
 import Mirror from '../components/Mirror';
 import RiseText from '../components/RiseText';
 import WhatsAppLink from '../components/WhatsAppLink';
+import { BUTTON, HEADING } from '../styles';
 import { Service, ServiceCategory } from '../types';
 import { TREATMENT_DETAILS, TREATMENT_LOOK, formatPrice, servicesBySlug, treatmentPath } from '../treatments';
 
@@ -33,7 +35,7 @@ const FeaturedPanel: React.FC<{ service: Service; flipped: boolean; onEnter: () 
     <motion.section
       onViewportEnter={onEnter}
       viewport={{ amount: 0.5 }}
-      className="relative min-h-[100svh] flex items-center"
+      className="hidden md:flex relative min-h-[100svh] items-center"
     >
       <div className={`w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-28 lg:pt-28 lg:pb-12 flex flex-col items-center gap-7 md:gap-16 md:justify-between ${flipped ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
         <Mirror src={service.image} alt={service.altText || service.title} position={look.position} className="h-[36svh] [@media(max-height:700px)]:max-md:h-[25svh] md:h-[70svh] md:order-2 shrink-0" />
@@ -66,7 +68,7 @@ const PriceList: React.FC = () => {
   return (
     <section className="bg-[#f6f3f1] text-[#2d1b10] py-20 md:py-36">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-none tracking-[-0.02em]"><RiseText lines={['Every facial,', 'every price']} /></h2>
+        <h2 className={HEADING}><RiseText lines={['Every facial,', 'every price']} /></h2>
         <ul
           className="mt-10 md:mt-16 border-t border-[#2d1b10]/20"
           onPointerMove={(event) => {
@@ -76,13 +78,15 @@ const PriceList: React.FC = () => {
           onPointerLeave={() => setActive(null)}
         >
           {PRICE_LIST.map((service) => (
-            <li key={service.id} className="border-b border-[#2d1b10]/20">
+            <motion.li key={service.id} initial="rest" whileInView="near" viewport={{ margin: '-42% 0px -42% 0px' }} className="border-b border-[#2d1b10]/20">
               <Link
                 to={treatmentPath(service)}
                 onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(service)}
-                className="group flex items-center gap-4 py-4 md:py-6"
+                className="group flex items-center gap-4 py-4 md:py-6 active:scale-[0.98] transition-transform"
               >
-                <img src={service.image} alt="" loading="lazy" decoding="async" className="md:hidden w-14 h-[4.6rem] rounded-[50%] object-cover shrink-0" />
+                <motion.span variants={{ rest: { width: 56, height: 74 }, near: { width: 96, height: 126 } }} transition={{ type: 'spring', stiffness: 220, damping: 24 }} className="md:hidden shrink-0 rounded-[50%] overflow-hidden">
+                  <img src={service.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                </motion.span>
                 <span className="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-8">
                   <span className="block font-serif text-[1.45rem] md:text-5xl leading-tight transition-transform duration-500 ease-out md:group-hover:translate-x-5">{service.title}</span>
                   <span className="block mt-1 md:mt-0 text-base md:text-xl shrink-0">
@@ -92,7 +96,7 @@ const PriceList: React.FC = () => {
                 </span>
                 <ArrowUpRight size={22} className="shrink-0 transition-transform duration-500 md:group-hover:rotate-45" />
               </Link>
-            </li>
+            </motion.li>
           ))}
         </ul>
         <p className="mt-8 text-lg text-[#5c4a3e]">Not sure what suits your skin? Skin care advice is free, so ask us first.</p>
@@ -119,12 +123,12 @@ const BookingChat: React.FC = () => (
   <section className="bg-[#e9e1dc] text-[#2d1b10] py-20 md:py-36 overflow-hidden">
     <div className="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
       <div>
-        <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-none tracking-[-0.02em]"><RiseText lines={['Booked in', 'one message']} /></h2>
+        <h2 className={HEADING}><RiseText lines={['Booked in', 'one message']} /></h2>
         <p className="mt-6 text-lg md:text-xl leading-relaxed text-[#5c4a3e] max-w-md">
           Choose your treatment, day and name. We write the WhatsApp message for you, and you press send.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <Link to="/booking" className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#2d1b10] text-white text-base font-semibold hover:bg-[#4a2f1e] transition-colors">Book a facial</Link>
+          <Link to="/booking" className={BUTTON.dark}>Book a facial</Link>
           <WhatsAppLink message="Hello Lofty, I'd like to ask about facials.">Ask on WhatsApp</WhatsAppLink>
         </div>
       </div>
@@ -189,7 +193,7 @@ const Home: React.FC = () => {
                   Facials in Akkaraipattu for a brighter, even-looking glow. From {formatPrice(PRICE_LIST[0].price)}.
                 </p>
                 <div className="mt-6 md:mt-8 flex gap-3">
-                  <Link to="/booking" className="inline-flex items-center justify-center px-7 md:px-9 py-4 whitespace-nowrap rounded-full bg-white text-[#2d1b10] text-base font-semibold hover:bg-[#ffe7a8] transition-colors">Book a facial</Link>
+                  <Link to="/booking" className={BUTTON.light}>Book a facial</Link>
                   <WhatsAppLink dark message="Hello Lofty, I'd like to ask about facials.">WhatsApp</WhatsAppLink>
                 </div>
               </motion.div>
@@ -197,6 +201,11 @@ const Home: React.FC = () => {
           </div>
         </motion.section>
 
+        <FacialDeck
+          services={FEATURED}
+          lines={FEATURED_LINES}
+          onChange={(service) => setScene({ material: TREATMENT_LOOK[service.slug!].material, textRight: false })}
+        />
         {FEATURED.map((service, i) => {
           const flipped = i % 2 === 0;
           return (
@@ -214,7 +223,7 @@ const Home: React.FC = () => {
       <BookingChat />
 
       <section className="bg-[#f6f3f1] text-[#2d1b10] py-20 md:py-36">
-        <h2 className="max-w-7xl mx-auto px-6 md:px-12 font-serif text-[clamp(2.8rem,7vw,6rem)] leading-none tracking-[-0.02em]"><RiseText lines={['Hair, hands,', 'big days']} /></h2>
+        <h2 className={`max-w-7xl mx-auto px-6 md:px-12 ${HEADING}`}><RiseText lines={['Hair, hands,', 'big days']} /></h2>
         <div className="mt-10 md:mt-16 md:max-w-7xl md:mx-auto px-6 md:px-12 flex gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 no-scrollbar">
           {OTHER_SERVICES.map(({ category, text, image }) => (
             <Link

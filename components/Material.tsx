@@ -30,6 +30,8 @@ precision highp float;
 uniform vec2 size;
 uniform float time;
 uniform vec2 pointer;
+uniform float press;
+uniform vec2 tilt;
 uniform vec3 shadow;
 uniform vec3 body;
 uniform vec3 light;
@@ -46,13 +48,13 @@ void main() {
   vec2 uv = (gl_FragCoord.xy * 2.0 - size) / min(size.x, size.y);
   vec2 p = uv * 0.85;
   vec2 d = uv - pointer;
-  float touch = exp(-dot(d, d) * 2.2);
-  p += d * touch * 0.35;
+  float touch = exp(-dot(d, d) * 2.2) * press;
+  p += d * touch * 0.5 + tilt * 0.5;
 
   float e = 0.012;
   float h = height(p);
   vec2 slope = vec2(height(p + vec2(e, 0.0)) - h, height(p + vec2(0.0, e)) - h) / e;
-  vec3 n = normalize(vec3(-slope * 0.75, 1.0));
+  vec3 n = normalize(vec3(-slope * 0.75 + tilt * 0.35, 1.0));
 
   float sky = 0.5 + 0.5 * sin(n.y * 3.4 + n.x * 2.1 + h * 1.3);
   float glint = pow(max(dot(n, normalize(vec3(-0.45, 0.65, 0.62))), 0.0), 26.0);
@@ -60,7 +62,7 @@ void main() {
 
   vec3 c = mix(shadow, body, smoothstep(0.08, 0.72, sky));
   c = mix(c, light, smoothstep(0.80, 1.0, sky) * 0.45);
-  c += light * (glint * 0.55 + rim * 0.16 + touch * 0.05);
+  c += light * (glint * 0.55 + rim * 0.16 + touch * 0.14);
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -102,16 +104,20 @@ const Material: React.FC<{ name: MaterialName; className?: string }> = ({ name, 
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
     const uniform = Object.fromEntries(
-      ['size', 'time', 'pointer', 'shadow', 'body', 'light'].map((u) => [u, gl.getUniformLocation(program, u)])
+      ['size', 'time', 'pointer', 'press', 'tilt', 'shadow', 'body', 'light'].map((u) => [u, gl.getUniformLocation(program, u)])
     );
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const current: Palette = { ...target.current };
-    const pointer = { x: 9, y: 9, toX: 9, toY: 9 };
+    const pointer = { x: 9, y: 9, toX: 9, toY: 9, press: 0, toPress: 0 };
+    const tilt = { x: 0, y: 0, toX: 0, toY: 0, startX: NaN, startY: NaN };
+    let flow = 12;
+    let stir = 0;
+    let scrolled = window.scrollY;
     let frame = 0;
     let last = 0;
     let visible = true;
 
-    const draw = (now: number) => {
+    const draw = (elapsed: number) => {
       const ease = still ? 1 : 0.06;
       (['shadow', 'body', 'light'] as const).forEach((key) => {
         current[key] = current[key].map((v, i) => v + (target.current[key][i] - v) * ease) as Rgb;
@@ -120,7 +126,14 @@ const Material: React.FC<{ name: MaterialName; className?: string }> = ({ name, 
       pointer.x += (pointer.toX - pointer.x) * 0.08;
       pointer.y += (pointer.toY - pointer.y) * 0.08;
       gl.uniform2f(uniform.size, canvas.width, canvas.height);
-      gl.uniform1f(uniform.time, still ? 12 : 12 + now / 1000);
+      pointer.press += (pointer.toPress - pointer.press) * 0.07;
+      tilt.x += (tilt.toX - tilt.x) * 0.08;
+      tilt.y += (tilt.toY - tilt.y) * 0.08;
+      stir *= 0.94;
+      if (!still) flow += (elapsed / 1000) * (1 + stir);
+      gl.uniform1f(uniform.time, flow);
+      gl.uniform1f(uniform.press, still ? 0 : pointer.press);
+      gl.uniform2f(uniform.tilt, tilt.x, tilt.y);
       gl.uniform2f(uniform.pointer, pointer.x, pointer.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -129,8 +142,9 @@ const Material: React.FC<{ name: MaterialName; className?: string }> = ({ name, 
       frame = requestAnimationFrame(loop);
       // The movement is slow, so 30 frames a second looks the same and saves battery.
       if (now - last < 32) return;
+      const elapsed = Math.min(now - last, 100);
       last = now;
-      draw(now);
+      draw(elapsed);
     };
     const update = () => {
       cancelAnimationFrame(frame);
@@ -145,15 +159,35 @@ const Material: React.FC<{ name: MaterialName; className?: string }> = ({ name, 
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
-      draw(performance.now());
+      draw(0);
     };
-    const onPointer = (event: PointerEvent) => {
+    const moveTo = (clientX: number, clientY: number) => {
       const box = canvas.getBoundingClientRect();
       const half = Math.min(box.width, box.height) / 2;
       const first = pointer.toX === 9;
-      pointer.toX = (event.clientX - box.left - box.width / 2) / half;
-      pointer.toY = -(event.clientY - box.top - box.height / 2) / half;
+      pointer.toX = (clientX - box.left - box.width / 2) / half;
+      pointer.toY = -(clientY - box.top - box.height / 2) / half;
       if (first) Object.assign(pointer, { x: pointer.toX, y: pointer.toY });
+      pointer.toPress = 1;
+    };
+    const onMouse = (event: PointerEvent) => event.pointerType === 'mouse' && moveTo(event.clientX, event.clientY);
+    // Touch events keep arriving while the page scrolls; pointer events stop.
+    const onTouch = (event: TouchEvent) => moveTo(event.touches[0].clientX, event.touches[0].clientY);
+    const onRelease = () => {
+      pointer.toPress = 0;
+    };
+    // Scrolling stirs the liquid.
+    const onScroll = () => {
+      stir = Math.min(14, stir + Math.abs(window.scrollY - scrolled) * 0.03);
+      scrolled = window.scrollY;
+    };
+    // Tilting the phone moves the light, measured from how it was first held.
+    const onTilt = ({ gamma, beta }: DeviceOrientationEvent) => {
+      if (gamma === null || beta === null) return;
+      if (Number.isNaN(tilt.startX)) Object.assign(tilt, { startX: gamma, startY: beta });
+      const limit = (v: number) => Math.max(-1, Math.min(1, v / 28));
+      tilt.toX = limit(gamma - tilt.startX);
+      tilt.toY = limit(beta - tilt.startY);
     };
 
     const sizes = new ResizeObserver(resize);
@@ -163,14 +197,28 @@ const Material: React.FC<{ name: MaterialName; className?: string }> = ({ name, 
       update();
     });
     seen.observe(canvas);
-    window.addEventListener('pointermove', onPointer, { passive: true });
+    if (!still) {
+      window.addEventListener('pointermove', onMouse, { passive: true });
+      window.addEventListener('touchstart', onTouch, { passive: true });
+      window.addEventListener('touchmove', onTouch, { passive: true });
+      window.addEventListener('touchend', onRelease);
+      window.addEventListener('touchcancel', onRelease);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('deviceorientation', onTilt);
+    }
     document.addEventListener('visibilitychange', update);
     return () => {
       cancelAnimationFrame(frame);
       redraw.current = () => {};
       sizes.disconnect();
       seen.disconnect();
-      window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('pointermove', onMouse);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('touchend', onRelease);
+      window.removeEventListener('touchcancel', onRelease);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('deviceorientation', onTilt);
       document.removeEventListener('visibilitychange', update);
     };
   }, []);

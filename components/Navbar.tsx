@@ -2,7 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, ChevronRight, Search, ShoppingBag } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import Material from './Material';
+import { BUTTON } from '../styles';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -95,81 +97,36 @@ const Navbar: React.FC = () => {
         </motion.div>
       </nav>
 
-      {/* Full Screen Menu Overlay */}
+      {/* Full screen menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[110] bg-white flex flex-col p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ clipPath: 'ellipse(0% 0% at 90% 6%)' }}
+            animate={{ clipPath: 'ellipse(170% 130% at 90% 6%)' }}
+            exit={{ clipPath: 'ellipse(0% 0% at 90% 6%)' }}
+            transition={{ duration: 0.7, ease: [0.7, 0, 0.15, 1] }}
+            className="lg:hidden fixed inset-0 z-[110] bg-[#2a1505] text-white overflow-hidden"
           >
-            <div className="flex justify-between items-center mb-8">
-              <div className="flex items-center gap-3">
-                <img src="/images/logo.webp" alt="Lofty Logo" className="w-10 h-10 rounded-full object-cover border border-[#2d1b10]" />
-                <div className="flex flex-col leading-none">
-                  <span className="text-lg font-serif font-bold tracking-[0.1em] text-[#2d1b10]">LOFTY</span>
-                  <span className="text-[8px] font-serif italic font-light opacity-50 text-[#2d1b10] tracking-widest mt-0.5">BEAUTY</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 text-[#2d1b10]">
-                <Link to="/services" onClick={() => setIsOpen(false)} aria-label="Search services" className="hover:text-[#a89078] transition-colors">
-                  <Search size={20} strokeWidth={1.5} />
-                </Link>
-                <Link to="/booking" onClick={() => setIsOpen(false)} aria-label="Book now" className="hover:text-[#a89078] transition-colors">
-                  <ShoppingBag size={20} strokeWidth={1.5} />
-                </Link>
-                <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="p-1 hover:text-[#a89078] transition-colors">
-                  <X size={24} strokeWidth={1} />
-                </button>
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto no-scrollbar">
-              {/* Primary Links */}
-              <div className="flex flex-col mb-8">
-                {['Home', 'Services', 'Gallery', 'Book Now'].map((item, i) => {
-                  const path = item === 'Home' ? '/' : item === 'Book Now' ? '/booking' : `/${item.toLowerCase().replace(' ', '-')}`;
-                  return (
-                    <motion.div
-                      key={item}
-                      initial={{ x: -10, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: 0.1 + (i * 0.05), duration: 0.4 }}
-                    >
-                      <Link
-                        to={path}
-                        className="flex items-center justify-between py-4 border-b border-[#ede3da] group"
-                      >
-                        <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-[#2d1b10]">{item}</span>
-                        <ChevronRight size={16} strokeWidth={1.5} className="text-[#a89078] group-hover:translate-x-1 transition-transform" />
+            <div className="absolute inset-0"><Material name="gold" /></div>
+            <div className="relative h-full bg-black/45 flex flex-col px-6 pt-8 pb-10 overflow-y-auto">
+              <button autoFocus onClick={() => setIsOpen(false)} aria-label="Close menu" className="self-end w-14 h-14 shrink-0 rounded-full bg-white text-[#2d1b10] flex items-center justify-center active:scale-90 transition-transform">
+                <X size={24} />
+              </button>
+              <ul className="my-auto py-4">
+                {[{ name: 'Home', path: '/' }, ...navLinks].map((link, i) => (
+                  <li key={link.path} className="overflow-hidden">
+                    <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.05, ease: [0.16, 1, 0.3, 1] }} className="block">
+                      <Link to={link.path} aria-current={location.pathname === link.path ? 'page' : undefined} className={`block py-1.5 font-serif text-[clamp(2.4rem,7.2svh,3.8rem)] leading-[1.15] active:text-[#ffe7a8] ${location.pathname === link.path ? 'text-[#ffe7a8]' : ''}`}>
+                        {link.name}
                       </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              {/* Secondary Links */}
-              <div className="flex flex-col space-y-1">
-                {['About', 'AI Guide', 'Contact'].map((item, i) => {
-                  const path = `/${item.toLowerCase().replace(' ', '-')}`;
-                  return (
-                    <motion.div
-                      key={item}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.3 + (i * 0.05), duration: 0.4 }}
-                    >
-                      <Link
-                        to={path}
-                        className="block py-2.5 text-[13px] md:text-sm font-medium text-[#5c4a3e] hover:text-[#2d1b10] transition-colors"
-                      >
-                        {item}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                    </motion.span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/booking" className={BUTTON.light}>Book a visit</Link>
             </div>
           </motion.div>
         )}

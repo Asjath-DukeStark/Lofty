@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Facebook, Instagram } from 'lucide-react';
 import { CONTACT_INFO, CONTACT_LINKS } from '../constants';
 import { openingStatus } from '../openingStatus';
+import { HEADING } from '../styles';
 import RiseText from './RiseText';
 
 const Footer: React.FC = () => (
@@ -9,7 +10,7 @@ const Footer: React.FC = () => (
     <div className="max-w-7xl mx-auto px-6 md:px-12">
       <div className="grid md:grid-cols-[3fr_2fr] gap-14 md:gap-20">
         <div>
-          <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-none tracking-[-0.02em]"><RiseText lines={['Come and', 'see us']} /></h2>
+          <h2 className={HEADING}><RiseText lines={['Come and', 'see us']} /></h2>
           <a href={CONTACT_LINKS.map} target="_blank" rel="noopener noreferrer" className="group mt-8 inline-flex items-start gap-2 text-xl md:text-2xl leading-snug underline underline-offset-8 decoration-[#f6f3f1]/40 hover:decoration-[#f6f3f1]">
             {CONTACT_INFO.address} <ArrowUpRight size={22} className="mt-1 shrink-0" />
           </a>

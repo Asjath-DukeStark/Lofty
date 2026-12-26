@@ -8,6 +8,7 @@ import RiseText from '../components/RiseText';
 import TreatmentCard from '../components/TreatmentCard';
 import WhatsAppLink from '../components/WhatsAppLink';
 import { SERVICES } from '../constants';
+import { BUTTON } from '../styles';
 import { TREATMENT_DETAILS, TREATMENT_LOOK, formatPrice, servicesBySlug } from '../treatments';
 
 const Steps: React.FC<{ steps: string[] }> = ({ steps }) => {
@@ -67,7 +68,7 @@ const Treatment: React.FC = () => {
               <p className="mt-5 text-lg md:text-xl leading-relaxed text-white/90 max-w-lg">{details.intro}</p>
               <p className="mt-5 text-xl"><span className="font-semibold">{formatPrice(service.price)}</span><span className="text-white/85">, {service.duration}</span></p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link to="/booking" state={{ serviceId: service.id }} className="inline-flex items-center justify-center px-7 md:px-9 py-4 rounded-full bg-white text-[#2d1b10] text-base font-semibold hover:bg-[#ffe7a8] transition-colors">Book this</Link>
+                <Link to="/booking" state={{ serviceId: service.id }} className={BUTTON.light}>Book this</Link>
                 <WhatsAppLink dark message={`Hello Lofty, I'd like to ask about the ${service.title}.`}>Ask first</WhatsAppLink>
               </div>
             </div>
