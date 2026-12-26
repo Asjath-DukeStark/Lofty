@@ -59,7 +59,7 @@ const Treatment: React.FC = () => {
         <div className="absolute inset-0"><Material name={look.material} /></div>
         <div className="relative min-h-[100svh] flex items-center bg-gradient-to-t from-black/75 via-black/30 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/25">
           <div className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-28 lg:pt-32 lg:pb-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 md:gap-16">
-            <Mirror src={service.image} alt={service.altText || service.title} position={look.position} eager className={`${service.title.length > 18 ? 'h-[25svh]' : 'h-[31svh]'} md:h-[min(60svh,42vw)] self-center shrink-0 md:order-2`} />
+            <Mirror src={service.image} alt={service.altText || service.title} position={look.position} eager className={`${service.title.length > 16 ? 'h-[25svh]' : 'h-[31svh]'} md:h-[min(60svh,42vw)] self-center shrink-0 md:order-2`} />
             <div className="md:max-w-2xl">
               <Link to="/services" className="hidden md:inline-flex items-center gap-2 py-2 mb-4 text-base text-white/90 hover:text-white"><ArrowLeft size={18} /> All services</Link>
               <h1 className={`font-medium leading-none tracking-[-0.035em] ${service.title.length > 18 ? 'text-[clamp(2.4rem,4.8vw,4.4rem)]' : 'text-[clamp(2.9rem,7vw,6.2rem)]'}`}>
