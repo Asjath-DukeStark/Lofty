@@ -15,6 +15,9 @@ View your app in AI Studio: https://ai.studio/apps/drive/1P4o4clCemcmP_0F0gvfvGO
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Run the app:
    `npm run dev`
+
+## Skin consultant
+
+The skin consultant calls Gemini from `api/beauty-advice.ts` on the server. Set `GEMINI_API_KEY` in the Vercel project's environment variables. Never commit it, and never give it a `VITE_` prefix, which would publish it. `npm run dev` does not run the `api` folder; use `vercel dev` for that.
