@@ -3,7 +3,8 @@ import React, { useEffect } from 'react';
 import { Service } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Clock, Tag, ArrowRight, Sparkle, LayoutGrid } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { hasTreatmentPage, treatmentPath } from '../treatments';
 
 interface ServiceModalProps {
     service: Service | null;
@@ -116,6 +117,11 @@ const ServiceModal: React.FC<ServiceModalProps> = ({ service, isOpen, onClose })
                                 </div>
 
                                 <div className="mt-auto">
+                                    {hasTreatmentPage(service) && (
+                                        <Link to={treatmentPath(service)} onClick={onClose} className="block mb-5 text-base text-[#2d1b10] underline underline-offset-4 decoration-[#a89078]">
+                                            What to expect from this treatment
+                                        </Link>
+                                    )}
                                     <button
                                         onClick={handleBookNow}
                                         className="w-full bg-[#2d1b10] text-white px-8 py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-[#3d2b1f] transition-all group shadow-lg hover:shadow-xl active:scale-95 duration-200"

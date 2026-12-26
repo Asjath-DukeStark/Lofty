@@ -10,6 +10,7 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Booking from './pages/Booking';
+import Treatment from './pages/Treatment';
 import Gallery from './pages/GalleryPage';
 import PageLoader from './components/PageLoader';
 import { usePageMeta } from './pageMeta';
@@ -112,6 +113,7 @@ const AnimatedRoutes = () => {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/treatments/:slug" element={<Treatment />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
           <Route path="/ai-consultant" element={<Suspense fallback={<PageLoader label="Loading" />}><AIConsultant /></Suspense>} />

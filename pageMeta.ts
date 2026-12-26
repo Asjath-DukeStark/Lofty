@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { TREATMENT_DETAILS, formatPrice, servicesBySlug, treatmentPath } from './treatments';
 
 const BASE_URL = 'https://loftybeautyparlor.com';
 
@@ -32,6 +33,13 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
     description: 'Choose your treatments, date and time, then send your booking to Lofty Beauty Parlour on WhatsApp.',
   },
 };
+
+servicesBySlug(Object.keys(TREATMENT_DETAILS)).forEach((service) => {
+  PAGE_META[treatmentPath(service)] = {
+    title: `${service.title} in Akkaraipattu | ${formatPrice(service.price)} | Lofty`,
+    description: `${TREATMENT_DETAILS[service.slug!].intro} ${formatPrice(service.price)}, ${service.duration}.`,
+  };
+});
 
 function headTag(selector: string, tag: 'meta' | 'link', attrs: Record<string, string>) {
   let element = document.head.querySelector(selector);

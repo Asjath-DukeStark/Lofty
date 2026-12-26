@@ -4,7 +4,7 @@ import { ServiceCategory, Service } from '../types';
 import { Clock, Tag, ChevronRight, SlidersHorizontal, Sparkle, X, ArrowRight, CheckCircle2, RotateCcw, Search, Sparkles, Euro } from 'lucide-react';
 import { motion, AnimatePresence, LayoutGroup, Variants } from 'framer-motion';
 import PageLoader from '../components/PageLoader';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ServiceModal from '../components/ServiceModal';
 
 const containerVariants: Variants = {
@@ -55,7 +55,9 @@ const PRICE_RANGES = [
 ];
 
 const Services: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<ServiceCategory | 'All'>('All');
+  const [selectedCategory, setSelectedCategory] = useState<ServiceCategory | 'All'>(
+    (useLocation().state as { category?: ServiceCategory } | null)?.category ?? 'All'
+  );
   const [searchTerm, setSearchTerm] = useState('');
   const [priceFilter, setPriceFilter] = useState('all');
   const [onlyPopular, setOnlyPopular] = useState(false);
